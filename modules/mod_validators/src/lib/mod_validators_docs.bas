@@ -1,6 +1,7 @@
 Imports mod_strings
+Imports mod_validators
 
-Namespace mod_validators
+Namespace mod_validators_docs
 
    Class TDocs
 

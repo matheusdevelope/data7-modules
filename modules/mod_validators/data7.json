@@ -1,17 +1,17 @@
 {
   "nome": "mod_validators",
   "language": "Basic",
-  "version": "1.0.0.0",
+  "version": "1.0.0.1",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Matheus",
-    "versao": "1.0.0.0",
+    "versao": "1.0.0.1",
     "informacoes": "Lib de validação e formatação: documentos, telefone, email e url",
     "codEmpresa": 1,
     "codFilial": 1,
     "nomeUsuario": "Matheus",
     "preScript": "",
-    "identificacaoBancoDados": "C8B7BB68-6D98-44C1-9D37-3456E62FA3C0"
+    "identificacaoBancoDados": "17016A66-EE65-43AA-9503-56D6D7D76083"
   },
   "build": {
     "optimization": {
@@ -115,25 +115,25 @@
     },
     "mod_validators_docs": {
       "nome": "mod_validators_docs",
-      "aberto": false,
+      "aberto": true,
       "ordemAbertura": 0,
       "pastaId": "{E9F937D4-2EF4-4046-83DE-0F8C84EB25EB}"
     },
     "mod_validators_email": {
       "nome": "mod_validators_email",
-      "aberto": false,
+      "aberto": true,
       "ordemAbertura": 0,
       "pastaId": "{E9F937D4-2EF4-4046-83DE-0F8C84EB25EB}"
     },
     "mod_validators_phone": {
       "nome": "mod_validators_phone",
-      "aberto": false,
+      "aberto": true,
       "ordemAbertura": 0,
       "pastaId": "{E9F937D4-2EF4-4046-83DE-0F8C84EB25EB}"
     },
     "mod_validators_url": {
       "nome": "mod_validators_url",
-      "aberto": false,
+      "aberto": true,
       "ordemAbertura": 0,
       "pastaId": "{E9F937D4-2EF4-4046-83DE-0F8C84EB25EB}"
     },
@@ -145,7 +145,7 @@
     }
   },
   "dependencies": {
-    "mod_regex": "1.0.0.0",
+    "mod_regex": "1.0.0.1",
     "mod_strings": "1.0.0.0"
   },
   "module": {

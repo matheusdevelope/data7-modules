@@ -1,7 +1,7 @@
 Imports Collections
 Imports mod_strings
 
-Namespace mod_validators
+Namespace mod_validators_email
 
    Class TEmail
 

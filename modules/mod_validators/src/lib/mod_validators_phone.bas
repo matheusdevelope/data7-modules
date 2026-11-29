@@ -1,6 +1,6 @@
 Imports mod_strings
 
-Namespace mod_validators
+Namespace mod_validators_phone
 
    Class TPhone
 

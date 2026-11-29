@@ -1,5 +1,9 @@
 Imports Collections
 Imports mod_validators
+Imports mod_validators_docs
+Imports mod_validators_email
+Imports mod_validators_url
+Imports mod_validators_phone
 
 Namespace tests
 
