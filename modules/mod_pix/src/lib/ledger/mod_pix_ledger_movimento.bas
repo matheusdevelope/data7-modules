@@ -3,8 +3,10 @@ Imports mod_pix_recebimento
 Imports mod_pix_config
 Imports mod_pix_enums
 Imports mod_pix_devolucao
+Imports mod_pix_movimento
+Imports mod_pix_ledger
 
-Namespace mod_pix_ledger
+Namespace mod_pix_ledger_movimento
 
    Class PixMovimentoLedger
       Inherits PixLedger

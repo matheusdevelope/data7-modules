@@ -17,7 +17,7 @@ Imports mod_pix_utils
 ' Imports mod_pix_app_whatsapp
 Imports mod_pix_capabilities
 
-Namespace mod_pix_tests
+Namespace mod_pix_live_tests
 
    Class PixLiveTests
       Private _conta As String

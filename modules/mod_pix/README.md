@@ -93,7 +93,7 @@ ERP account (live PSP): `PixErp.FromContaFinanceira("SIC")` then `PixService.Loa
 | `src/lib/ledger/mod_pix_movimento.bas` | `mod_pix_ledger` | `MovimentoPix` |
 | `src/lib/erp/mod_pix_erp.bas` | `mod_pix_erp` | `PixErp` |
 | `src/tests/mod_pix_tests.bas` | `mod_pix_tests` | `PixTests` |
-| `src/tests/mod_pix_live_tests.bas` | `mod_pix_tests` | `PixLiveTests` |
+| `src/tests/mod_pix_live_tests.bas` | `mod_pix_live_tests` | `PixLiveTests` |
 
 `src/Principal.bas` has no namespace. It calls `PixTests.RunAll()` then `PixLiveTests.Run` for contas `BRA`, `SIC`, `SICA`, `BI`, `SAN`. HTTP types (`HttpClient`, `HttpRequest`, `HttpResponse`, `HttpMethod`, `HttpBaseList`, `HttpParams`) come from `mod_http`. `TDocs` comes from `mod_validators`. `TTableOf` / `TTableSchema` come from `mod_table`.
 

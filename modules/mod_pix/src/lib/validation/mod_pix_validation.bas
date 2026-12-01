@@ -4,7 +4,7 @@ Imports mod_pix_cobranca
 Imports mod_pix_filtro
 Imports mod_pix_utils
 Imports mod_pix_info_adicional
-Imports mod_validators
+Imports mod_validators_docs
 
 Namespace mod_pix_validation
 

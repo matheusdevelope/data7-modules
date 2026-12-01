@@ -1,7 +1,7 @@
 Imports TablesSchema
 Imports TablesTable
 
-Namespace mod_pix_ledger
+Namespace mod_pix_movimento
 
    Class MovimentoPix
       Inherits TTableOf<MovimentoPix>

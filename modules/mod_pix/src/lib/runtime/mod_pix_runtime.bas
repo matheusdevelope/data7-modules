@@ -19,6 +19,7 @@ Imports mod_pix_sicoob
 Imports mod_pix_itau
 Imports mod_pix_santander
 Imports mod_pix_bradesco
+Imports mod_pix_ledger_movimento
 
 
 Namespace mod_pix_runtime
