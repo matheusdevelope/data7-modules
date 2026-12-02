@@ -1,11 +1,11 @@
 {
   "nome": "mod_win_process",
   "language": "Basic",
-  "version": "1.0.0.0",
+  "version": "1.0.0.1",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Administrador",
-    "versao": "1.0.0.0",
+    "versao": "1.0.0.1",
     "informacoes": "Windows child-process engine (hidden/visible, stdin/stdout/stderr, live console scrape, UAC)",
     "codEmpresa": 1,
     "codFilial": 1,

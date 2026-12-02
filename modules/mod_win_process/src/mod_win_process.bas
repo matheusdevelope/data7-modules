@@ -372,7 +372,9 @@ Namespace mod_win_process
                   list.Add(line)
                End If
             Else
+               me.PullStdErr()
                If Not me.IsRunning() Then
+                  me.FlushCaptureLines(list)
                   Exit While
                End If
                me.WaitExit(50)
@@ -381,6 +383,33 @@ Namespace mod_win_process
          me.StopProcess(False)
          CaptureLines = list
       End Function
+
+      Private Sub FlushCaptureLines(pList As StringList)
+         Dim chunk As String
+         Dim line As String
+         chunk = me.PullStdOut()
+         While chunk <> ""
+            me._outBuf = me._outBuf & chunk
+            chunk = me.PullStdOut()
+         Wend
+         me.PullStdErr()
+         While True
+            line = me.NextBufferedLine("", me._outBuf)
+            If line <> "" Then
+               If Trim(line) <> "" Then
+                  pList.Add(line)
+               End If
+            Else
+               If me._outBuf <> "" Then
+                  If Trim(me._outBuf) <> "" Then
+                     pList.Add(me._outBuf)
+                  End If
+                  me._outBuf = ""
+               End If
+               Exit While
+            End If
+         Wend
+      End Sub
 
       Function PullStdOut() As String
          If me._hStdOutRead <> 0 Then
