@@ -1,11 +1,11 @@
 {
   "nome": "mod_win_process",
   "language": "Basic",
-  "version": "1.0.0.1",
+  "version": "1.0.0.2",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Administrador",
-    "versao": "1.0.0.1",
+    "versao": "1.0.0.2",
     "informacoes": "Windows child-process engine (hidden/visible, stdin/stdout/stderr, live console scrape, UAC)",
     "codEmpresa": 1,
     "codFilial": 1,
@@ -52,7 +52,7 @@
   },
   "virtualFolders": [
     {
-      "nome": "Unidades (7)",
+      "nome": "Unidades (12)",
       "id": "{7C3E1A90-2B4D-4F6A-8C1E-9D0B5A4F3E21}",
       "pastaId": "",
       "aberta": "Sim"
@@ -74,6 +74,18 @@
       "id": "{E2A6C8D0-1F3B-4A79-B5D2-6C9E0F1A2B44}",
       "pastaId": "{7C3E1A90-2B4D-4F6A-8C1E-9D0B5A4F3E21}",
       "aberta": "Nao"
+    },
+    {
+      "nome": "mod_io",
+      "id": "{4860CA1B-EC7F-4431-B4BF-8161D92EA8AE}",
+      "pastaId": "{3F8A2C10-6D91-4B7E-A2C4-1E5F8D9B0A33}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "lib",
+      "id": "{4F102C3E-E7DE-40FC-8546-4C2F771BA8FB}",
+      "pastaId": "{4860CA1B-EC7F-4431-B4BF-8161D92EA8AE}",
+      "aberta": "Nao"
     }
   ],
   "modulesMetadata": {
@@ -83,6 +95,12 @@
       "ordemAbertura": 0,
       "pastaId": "{7C3E1A90-2B4D-4F6A-8C1E-9D0B5A4F3E21}"
     },
+    "mod_tw_process_cert_probe": {
+      "nome": "mod_tw_process_cert_probe",
+      "aberto": true,
+      "ordemAbertura": 0,
+      "pastaId": "{E2A6C8D0-1F3B-4A79-B5D2-6C9E0F1A2B44}"
+    },
     "mod_win_process_tests": {
       "nome": "mod_win_process_tests",
       "aberto": false,
@@ -90,7 +108,9 @@
       "pastaId": "{E2A6C8D0-1F3B-4A79-B5D2-6C9E0F1A2B44}"
     }
   },
-  "dependencies": {},
+  "dependencies": {
+    "mod_io": "1.0.0.2"
+  },
   "module": {
     "enabled": true,
     "name": "mod_win_process",

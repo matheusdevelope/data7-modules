@@ -361,16 +361,15 @@ Namespace mod_win_process
       Function CaptureLines(pCommand As String = "") As StringList
          Dim list As New StringList()
          Dim line As String
+         Dim gotLine As Boolean
          If Not me.StartPipes(pCommand) Then
             CaptureLines = list
             Exit Function
          End If
          While True
-            line = me.PullStdOutLine()
-            If line <> "" Then
-               If Trim(line) <> "" Then
-                  list.Add(line)
-               End If
+            gotLine = me.TryPullStdOutLine(line)
+            If gotLine Then
+               list.Add(line)
             Else
                me.PullStdErr()
                If Not me.IsRunning() Then
@@ -387,27 +386,19 @@ Namespace mod_win_process
       Private Sub FlushCaptureLines(pList As StringList)
          Dim chunk As String
          Dim line As String
+         Dim gotLine As Boolean
          chunk = me.PullStdOut()
          While chunk <> ""
             me._outBuf = me._outBuf & chunk
             chunk = me.PullStdOut()
          Wend
          me.PullStdErr()
-         While True
-            line = me.NextBufferedLine("", me._outBuf)
-            If line <> "" Then
-               If Trim(line) <> "" Then
-                  pList.Add(line)
-               End If
-            Else
-               If me._outBuf <> "" Then
-                  If Trim(me._outBuf) <> "" Then
-                     pList.Add(me._outBuf)
-                  End If
-                  me._outBuf = ""
-               End If
-               Exit While
-            End If
+         ' Force-emit the tail after exit. Do not use Add(_outBuf): that used to
+         ' collapse many CR/LF rows into one StringList entry (certutil dump).
+         gotLine = me.TryTakeBufferedLine(me._outBuf, True, line)
+         While gotLine
+            pList.Add(line)
+            gotLine = me.TryTakeBufferedLine(me._outBuf, True, line)
          Wend
       End Sub
 
@@ -420,7 +411,16 @@ Namespace mod_win_process
       End Function
 
       Function PullStdOutLine() As String
-         PullStdOutLine = me.NextBufferedLine(me.PullStdOut(), me._outBuf)
+         Dim line As String
+         If me.TryPullStdOutLine(line) Then
+            PullStdOutLine = line
+         Else
+            PullStdOutLine = ""
+         End If
+      End Function
+
+      Private Function TryPullStdOutLine(ByRef pLine As String) As Boolean
+         TryPullStdOutLine = me.TryTakeBufferedLine(me._outBuf, False, pLine, me.PullStdOut())
       End Function
 
       Function PullStdErr() As String
@@ -432,7 +432,12 @@ Namespace mod_win_process
       End Function
 
       Function PullStdErrLine() As String
-         PullStdErrLine = me.NextBufferedLine(me.PullStdErr(), me._errBuf)
+         Dim line As String
+         If me.TryTakeBufferedLine(me._errBuf, False, line, me.PullStdErr()) Then
+            PullStdErrLine = line
+         Else
+            PullStdErrLine = ""
+         End If
       End Function
 
       Function WriteStdin(pText As String) As Boolean
@@ -1103,19 +1108,22 @@ Namespace mod_win_process
          FreeConsole()
       End Function
 
-      Private Function NextBufferedLine(pChunk As String, ByRef pBuf As String) As String
+      ' True when a line was taken (may be empty). False = nothing available yet.
+      ' pEmitTail: True = emit undelimited remainder (flush after exit).
+      Private Function TryTakeBufferedLine(ByRef pBuf As String, pEmitTail As Boolean, ByRef pLine As String, pChunk As String = "") As Boolean
          Dim buf As String
          Dim nPos As Integer
          Dim rPos As Integer
          Dim cutAt As Integer
          Dim skipCount As Integer
          Dim line As String
+         TryTakeBufferedLine = False
+         pLine = ""
          If pChunk <> "" Then
             pBuf = pBuf & pChunk
          End If
          buf = pBuf
          If buf = "" Then
-            NextBufferedLine = ""
             Exit Function
          End If
          nPos = InStr(buf, Chr(10))
@@ -1146,12 +1154,14 @@ Namespace mod_win_process
             End If
          End If
          If cutAt = 0 Then
-            If me.IsRunning() Then
-               NextBufferedLine = ""
-               Exit Function
+            If Not pEmitTail Then
+               If me.IsRunning() Then
+                  Exit Function
+               End If
             End If
             pBuf = ""
-            NextBufferedLine = buf
+            pLine = buf
+            TryTakeBufferedLine = True
             Exit Function
          End If
          line = Left(buf, cutAt - 1)
@@ -1159,7 +1169,8 @@ Namespace mod_win_process
             line = Left(line, Len(line) - 1)
          End If
          pBuf = Mid(buf, cutAt + skipCount)
-         NextBufferedLine = line
+         pLine = line
+         TryTakeBufferedLine = True
       End Function
 
       Overrides Sub Dispose()

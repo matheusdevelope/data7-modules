@@ -73,7 +73,7 @@ Function Run(pCommand As String = "") As Integer
    ' out: process exit code (1 if Start failed)
 
 Function CaptureLines(pCommand As String = "") As StringList
-   ' UseConsole=False for the spawn; collect non-blank PullStdOutLine until exit
+   ' UseConsole=False for the spawn; collect every stdout line until exit (including blanks)
    ' out: new StringList — caller Free()s it
 
 Function PullStdOut() / PullStdOutLine() As String
@@ -184,7 +184,7 @@ Does not click through UAC (`RunAsAdmin`) and does not open a visible window (`V
 
 ## Module Notes
 
-- `CaptureLines` returns a new `StringList`; the caller must `Free` it. Blank lines are dropped.
+- `CaptureLines` returns a new `StringList`; the caller must `Free` it. Lines are kept as emitted (including blanks); filtering is the caller's job.
 - `StopProcess` does not wait for the child to exit; it may TerminateProcess and close handles. It does not zero `ProcessId` or `ProcessKind`.
 - `PullStdOut` does not block; call it from the consumer loop (or a timer). This module does not call `ProcessMessages` / `Sleep`.
 - Tools that buffer stdout until exit still will not stream; `PullStdOut` only sees what the child actually writes. Prefer the CLI that writes progress to stdout/stderr (e.g. `Rar.exe`, not `WinRAR.exe`). `UseConsole=True` is required for `\r` progress from 32-bit Data7.
