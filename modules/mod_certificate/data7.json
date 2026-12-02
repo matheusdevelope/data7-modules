@@ -1,11 +1,11 @@
 {
   "nome": "mod_certificate",
   "language": "Basic",
-  "version": "1.0.0.4",
+  "version": "1.0.0.5",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Matheus",
-    "versao": "1.0.0.4",
+    "versao": "1.0.0.5",
     "informacoes": "Projeto mod_certificate criado no VS Code",
     "codEmpresa": 1,
     "codFilial": 1,
@@ -110,6 +110,12 @@
       "id": "{9CEA2356-0C70-4562-99AC-DCF6AB674586}",
       "pastaId": "{5842B317-8181-4F25-8756-1FB5B4F34256}",
       "aberta": "Nao"
+    },
+    {
+      "nome": "tests",
+      "id": "{AF92AAAF-462B-4566-9BAA-F14B548DB733}",
+      "pastaId": "{AAC3D3B0-4114-4246-AA2E-3941B4104D31}",
+      "aberta": "Nao"
     }
   ],
   "modulesMetadata": {
@@ -151,7 +157,7 @@
     }
   },
   "dependencies": {
-    "mod_portable_exe": "2.0.0.0"
+    "mod_portable_exe": "2.0.0.1"
   },
   "module": {
     "enabled": true,

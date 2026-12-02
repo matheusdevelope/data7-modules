@@ -123,83 +123,14 @@ Namespace mod_certutil
       End Function
 
       Function DumpFile(pPath As String, pPass As String = "") As StringList
-         Dim outFile As String
-         Dim args As String
-         Dim lines As StringList
          If Not IO.File.Exists(pPath) Then
             Throw New Exception("Arquivo nao encontrado: " & pPath)
          End If
-         ' Native outfile avoids pipe truncation on large PFX chains without breaking cmd quoting.
-         me.EnsureExe()
-         outFile = TPath.GetTempFileName()
-         If outFile = "" Then
-            outFile = TPath.GetTempPath() & "certutil-dump-" & Replace(CStr(DateTime()), ":", "") & ".txt"
-         End If
          If Trim(pPass) <> "" Then
-            args = "-p " & pPass.Quoted() & " -dump " & pPath.Quoted() & " " & outFile.Quoted()
-         Else
-            args = "-dump " & pPath.Quoted() & " " & outFile.Quoted()
-         End If
-         me.Run(args)
-         lines = me.LoadAnsiLines(outFile)
-         If lines.Count = 0 Then
-            ' Fallback to pipe capture (short PFX / older certutil).
-            lines.Free()
-            If Trim(pPass) <> "" Then
-               lines = me.CaptureLines("-p " & pPass.Quoted() & " -dump " & pPath.Quoted())
-            Else
-               lines = me.CaptureLines("-dump " & pPath.Quoted())
-            End If
-         End If
-         DumpFile = lines
-      End Function
-
-      Private Function LoadAnsiLines(pOutFile As String) As StringList
-         Dim list As New StringList()
-         Dim raw As StringList = Null
-         Dim content As String = ""
-         Dim i As Integer
-         If Not IO.File.Exists(pOutFile) Then
-            LoadAnsiLines = list
+            DumpFile = me.CaptureLines("-p " & pPass.Quoted() & " -dump " & pPath.Quoted())
             Exit Function
          End If
-         Try
-            content = me.ReadTextFileAnsi(pOutFile)
-         Catch ex As Exception
-            content = ""
-         End Try
-         Try
-            TFile.Delete(pOutFile)
-         Catch ex As Exception
-         End Try
-         If content = "" Then
-            LoadAnsiLines = list
-            Exit Function
-         End If
-         raw = New StringList()
-         raw.Text = content
-         For i = 0 To raw.Count - 1
-            If Trim(raw.Strings(i)) <> "" Then
-               list.Add(raw.Strings(i))
-            End If
-         Next
-         raw.Free()
-         LoadAnsiLines = list
-      End Function
-
-      Private Function ReadTextFileAnsi(pPath As String) As String
-         Dim stream As Variant
-         Dim content As String = ""
-         stream = CreateObject("ADODB.Stream")
-         stream.Type = 2
-         ' certutil writes OEM/ANSI, not UTF-8 — UTF-8 read was returning empty/unusable dumps.
-         stream.Charset = "windows-1252"
-         stream.Open()
-         stream.LoadFromFile(pPath)
-         content = stream.ReadText(-1)
-         stream.Close()
-         stream = Unassigned
-         ReadTextFileAnsi = content
+         DumpFile = me.CaptureLines("-dump " & pPath.Quoted())
       End Function
 
       Function Encode(pInFile As String, pOutFile As String) As Integer
