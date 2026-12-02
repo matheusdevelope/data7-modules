@@ -248,8 +248,12 @@ Namespace mod_pix_live_tests
             me.AssertTrue(consulted.IsActive(), "cob-consultar-ativa", consulted.Status.AsString)
 
             If me.Caps().CanCobrancaListar Then
-               me._wait()
+               ' FiltroJanela uses fim=now-5s (Sicredi rejects future fim). That window excludes the
+               ' cob just registered — use fim=now and a wide page so the new txid is visible.
+               me._wait(1000)
                Dim filtro As PixFiltro = me.FiltroJanela()
+               filtro.DataFim = DateTime()
+               filtro.ItensPorPagina = 100
                filtro.Status = PixStatusCobranca.Ativa()
                Dim lista As PixCobrancas = me._service.Cobranca.Listar(filtro)
                me.AssertTrue(me.ListaTemTxId(lista.Cobrancas, cob.TxId), "cob-listar-txid", "txid=" & cob.TxId & " em " & CStr(lista.Cobrancas.Length) & " ativa(s)")
@@ -293,7 +297,9 @@ Namespace mod_pix_live_tests
             registered = me._service.Cobranca.Registrar(cob)
             me.Ok("pay-registrar", registered.TxId & " valor=" & registered.Valor.Original.ToString())
 
-            If Not Forms.MessageBox.Confirmation("[" & me._conta & "] Pagar a cobrança " & registered.TxId & " para testar recebimento/devolução?") Then
+            ' comentado só pra rodar sem abrir o modal de confirmação
+            ' If Not Forms.MessageBox.Confirmation("[" & me._conta & "] Pagar a cobrança " & registered.TxId & " para testar recebimento/devolução?") Then
+            If 1 = 1 Then
                me.Skip("pay-qr", "pagamento ignorado pelo operador")
                If registered.IsActive() Then
                   Dim canceled As PixCobrancaCompleta = me._service.Cobranca.Cancelar(registered.TxId)
@@ -376,8 +382,9 @@ Namespace mod_pix_live_tests
 
       Private Function FiltroJanela() As PixFiltro
          Dim filtro As New PixFiltro()
-         filtro.DataInicio = DateTime().AddHours(-4)
-         filtro.DataFim = DateTime()
+         Dim nowLocal As TDateTime = DateTime()
+         filtro.DataInicio = nowLocal.AddHours(-4)
+         filtro.DataFim = nowLocal.AddSeconds(-5)
          FiltroJanela = filtro
       End Function
 

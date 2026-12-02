@@ -1,3 +1,4 @@
+Imports Collections
 Imports http_client
 Imports http_enums
 Imports http_headers
@@ -322,7 +323,63 @@ Namespace mod_pix_http
       Sub LoadCertificate()
          If Not me._certificateLoaded Then
             me.Certificate.Load(me._config.Certificate.Path, me._config.Certificate.Pass)
+            ' Keep PFX in the Windows store and on disk so WinHttp vs Curl dumps can be inspected.
+            me.Certificate.CleanOnFree = False
+            If Not me.Certificate.HasPrivateKey Then
+               ' Truncated certutil dumps can bind to a CA; import and resolve the leaf from MY.
+               me.Certificate.Install("NoRoot")
+            End If
+            me.PersistCertificateDump()
+            If Not me.Certificate.HasPrivateKey Then
+               Throw New Exception("Certificado PFX sem chave privada no leaf selecionado. Name=" & me.Certificate.Name & " Issuer=" & me.Certificate.IssuerName & " Dump=" & me._config.Certificate.Path & ".dump.txt")
+            End If
             me._certificateLoaded = True
+         End If
+      End Sub
+
+      Private Sub PersistCertificateDump()
+         Dim dumpPath As String = me._config.Certificate.Path & ".dump.txt"
+         Dim lines As StringList = Null
+         Dim meta As StringList = Null
+         Dim locators As StringList = Null
+         Dim hasKeyTxt As String = "False"
+         Dim isRootTxt As String = "False"
+         If me.Certificate.HasPrivateKey Then
+            hasKeyTxt = "True"
+         End If
+         If me.Certificate.IsRoot Then
+            isRootTxt = "True"
+         End If
+         Try
+            lines = me.Certificate.Dump()
+            meta = New StringList()
+            meta.Add("==== PixHttp Certificate Load ====")
+            meta.Add("Path=" & me.Certificate.Path)
+            meta.Add("Name=" & me.Certificate.Name)
+            meta.Add("Thumbprint=" & me.Certificate.Thumbprint)
+            meta.Add("IssuerName=" & me.Certificate.IssuerName)
+            meta.Add("HasPrivateKey=" & hasKeyTxt)
+            meta.Add("IsRoot=" & isRootTxt)
+            meta.Add("Locator=" & me.Certificate.Locator)
+            locators = me.Certificate.WinHttpLocators()
+            meta.Add("WinHttpLocators=")
+            meta.Add(locators.Text)
+            meta.Add("==== certutil -dump ====")
+            meta.Add(lines.Text)
+            meta.SaveToFile(dumpPath)
+         Catch ex As Exception
+         End Try
+         If Assigned(locators) Then
+            locators.Free()
+            locators = Null
+         End If
+         If Assigned(meta) Then
+            meta.Free()
+            meta = Null
+         End If
+         If Assigned(lines) Then
+            lines.Free()
+            lines = Null
          End If
       End Sub
 
