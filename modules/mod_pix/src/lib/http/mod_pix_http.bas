@@ -325,13 +325,16 @@ Namespace mod_pix_http
             me.Certificate.Load(me._config.Certificate.Path, me._config.Certificate.Pass)
             ' Keep PFX in the Windows store and on disk so WinHttp vs Curl dumps can be inspected.
             me.Certificate.CleanOnFree = False
-            If Not me.Certificate.HasPrivateKey Then
-               ' Truncated certutil dumps can bind to a CA; import and resolve the leaf from MY.
+            ' Always import when dump leaf is missing/wrong (common after a clean MY store).
+            If (Not me.Certificate.HasPrivateKey) Or (me.Certificate.Name = "") Or (me.Certificate.Thumbprint = "") Then
                me.Certificate.Install("NoRoot")
             End If
             me.PersistCertificateDump()
             If Not me.Certificate.HasPrivateKey Then
                Throw New Exception("Certificado PFX sem chave privada no leaf selecionado. Name=" & me.Certificate.Name & " Issuer=" & me.Certificate.IssuerName & " Dump=" & me._config.Certificate.Path & ".dump.txt")
+            End If
+            If me.Certificate.Name = "" And me.Certificate.Thumbprint = "" Then
+               Throw New Exception("Certificado instalado sem CN/thumbprint para WinHTTP. Dump=" & me._config.Certificate.Path & ".dump.txt")
             End If
             me._certificateLoaded = True
          End If
