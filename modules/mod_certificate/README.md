@@ -430,7 +430,7 @@ Skipped: empty lines, lines starting with `(`, lines containing `CERTUTIL`, line
 
 **PFX leaf vs CA chain.** `Load` dumps the file and keeps the block with a private key (last such block). Using the first block would bind the locator to a CA (`Autoridade Certificadora Raiz Brasileira v5`).
 
-**Large dumps.** `TCertUtil.Exec` / `DumpFile` capture via temp-file redirect (`cmd > file`), not only pipes — ICP-Brasil chains (Sicoob/Soluti) used to truncate mid-dump and leave only the root CA. `Install` also diffs `MY` thumbprints before/after import to adopt the newly installed leaf when the dump metadata is still wrong.
+**Large dumps.** `DumpFile` uses certutil's native outfile (`-dump in.pfx out.txt`) and reads it as Windows-1252; pipe capture remains the fallback. `Install` still diffs `MY` thumbprints before/after import when dump metadata is wrong.
 
 **WinHttp vs CURL.** CURL uses the PFX path directly (`UsePfx`). WinHTTP installs into the store and selects by CN/locator — so a wrong leaf CN (`AC SOLUTI v5` / raiz ICP-Brasil) breaks only WinHTTP.
 
