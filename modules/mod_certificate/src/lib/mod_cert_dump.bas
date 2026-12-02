@@ -20,11 +20,42 @@ Namespace mod_cert_dump
             IsMissingPrivateKeyLine = True
             Exit Function
          End If
-         If (InStr(line, "PRIVATE KEY") > 0) And ((InStr(line, "DECRYPT") > 0) Or (InStr(line, "CANNOT FIND") > 0)) Then
+         ' certutil PT: "Nenhuma chave privada correspondente..." / "Não há chave privada..."
+         If (InStr(line, "CHAVE PRIVADA") > 0) And ((InStr(line, "NENHUMA") > 0) Or (InStr(line, "NAO HA") > 0) Or (InStr(line, "NÃO HÁ") > 0)) Then
+            IsMissingPrivateKeyLine = True
+            Exit Function
+         End If
+         ' certutil PT: "Nenhuma informação de provedor de chave"
+         If (InStr(line, "PROVEDOR DE CHAVE") > 0) And (InStr(line, "NENHUMA") > 0) Then
+            IsMissingPrivateKeyLine = True
+            Exit Function
+         End If
+         If (InStr(line, "PRIVATE KEY") > 0) And ((InStr(line, "DECRYPT") > 0) Or (InStr(line, "CANNOT FIND") > 0) Or (InStr(line, "NO PRIVATE KEY") > 0)) Then
+            IsMissingPrivateKeyLine = True
+            Exit Function
+         End If
+         If (InStr(line, "KEY PROVIDER") > 0) And ((InStr(line, "NO ") > 0) Or (InStr(line, "NONE") > 0) Or (InStr(line, "NENHUMA") > 0)) Then
+            IsMissingPrivateKeyLine = True
+            Exit Function
+         End If
+         If InStr(line, "MISSING STORED KEYSET") > 0 Then
             IsMissingPrivateKeyLine = True
             Exit Function
          End If
          IsMissingPrivateKeyLine = False
+      End Function
+
+      Shared Function IsRootIndicatorLine(pLine As String) As Boolean
+         Dim line As String = UCase(pLine)
+         If InStr(line, "CERTIFICADO RAIZ") > 0 Then
+            IsRootIndicatorLine = True
+            Exit Function
+         End If
+         If InStr(line, "ROOT CERTIFICATE") > 0 Then
+            IsRootIndicatorLine = True
+            Exit Function
+         End If
+         IsRootIndicatorLine = False
       End Function
 
       Shared Function IsDumpFieldLine(pLine As String) As Boolean
@@ -180,6 +211,8 @@ Namespace mod_cert_dump
                currentHeader = i
                currentHasKey = True
             ElseIf TCertDump.IsMissingPrivateKeyLine(pLines.Strings(i)) Then
+               currentHasKey = False
+            ElseIf TCertDump.IsRootIndicatorLine(pLines.Strings(i)) Then
                currentHasKey = False
             End If
          Next

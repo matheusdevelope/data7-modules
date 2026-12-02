@@ -92,7 +92,7 @@ Namespace mod_certificate
          Load = me
       End Function
 
-      Function Install(pModifiers As String = "") As TCertificate
+      Function Install(pModifiers As String = "NoRoot") As TCertificate
          If me._path = "" Then
             Throw New Exception("Nenhum arquivo PFX carregado para instalar.")
          End If

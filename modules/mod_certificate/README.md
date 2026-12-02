@@ -25,7 +25,7 @@ If certs.Length > 0 Then
    print(cert.Locator)
 End If
 
-' Load a PFX, install into CurrentUser\My, then remove on Free (CleanOnFree defaults True).
+' Load a PFX, install into CurrentUser\My (NoRoot by default), then remove on Free (CleanOnFree defaults True).
 Dim pfx As New TCertificate()
 pfx.Load("C:\certs\client.pfx", "secret")
 pfx.Install()
@@ -100,7 +100,11 @@ Function IsCertHeader(pLine As String) As Boolean
    ' True if line contains "================ Certificado " or "================ Certificate "
 
 Function IsMissingPrivateKeyLine(pLine As String) As Boolean
-   ' True for PT "chave privada"+"decod" or EN "private key"+("decrypt"|"cannot find")
+   ' True for PT missing-key phrases (decod / nenhuma chave privada / provedor de chave)
+   ' and EN ("private key"+decrypt|cannot find|no|missing, key provider, missing stored keyset)
+
+Function IsRootIndicatorLine(pLine As String) As Boolean
+   ' True for "Certificado raiz" / "Root Certificate"
 
 Function IsDumpFieldLine(pLine As String) As Boolean
    ' True if "Field Name: value" (name has no "=" / ",", length < 40)
@@ -136,9 +140,11 @@ Function ExtractLeafCert(pLines As StringList) As StringList
 **Leaf selection (`ExtractLeafCert`):**
 
 1. Walk `================ Certificado N ================` blocks.
-2. Prefer the last block that does **not** contain a missing-private-key line (the PFX end-entity).
+2. Prefer the last block that does **not** contain a missing-private-key line and is **not** marked as root (the PFX end-entity).
 3. Else the last block.
 4. If there is no header, return a copy of all lines.
+
+PFX chains from ICP-Brasil (e.g. Soluti) often end with a CA block whose certutil text says `Nenhuma informação de provedor de chave` / `Nenhuma chave privada correspondente` **without** the older `decod` wording. Those lines must count as missing-key or WinHTTP binds to `AC SOLUTI v5` by CN while CURL (`--cert` / PFX path) still works.
 
 ---
 
