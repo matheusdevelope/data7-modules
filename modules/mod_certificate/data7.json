@@ -1,11 +1,11 @@
 {
   "nome": "mod_certificate",
   "language": "Basic",
-  "version": "1.0.0.2",
+  "version": "1.0.0.3",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Matheus",
-    "versao": "1.0.0.2",
+    "versao": "1.0.0.3",
     "informacoes": "Projeto mod_certificate criado no VS Code",
     "codEmpresa": 1,
     "codFilial": 1,

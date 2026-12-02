@@ -2,6 +2,7 @@ Imports Collections
 Imports IO
 Imports mod_cert_enums
 Imports mod_portable_exe
+Imports mod_win_process
 
 Namespace mod_certutil
 
@@ -75,7 +76,8 @@ Namespace mod_certutil
       End Function
 
       Function Exec(pArgs As String) As StringList
-         Exec = me.CaptureLines(pArgs)
+         ' File redirect avoids pipe truncation on large certutil dumps (PFX chains / store).
+         Exec = me.CaptureViaFile(pArgs)
       End Function
 
       Function ExecCode(pArgs As String) As Integer
@@ -131,6 +133,53 @@ Namespace mod_certutil
             Exit Function
          End If
          DumpFile = me.Exec("-dump " & pPath.Quoted())
+      End Function
+
+      Private Function CaptureViaFile(pArgs As String) As StringList
+         Dim list As New StringList()
+         Dim raw As StringList = Null
+         Dim content As String = ""
+         Dim i As Integer
+         me.EnsureExe()
+         Dim outFile As String = TPath.GetTempFileName()
+         If outFile = "" Then
+            outFile = TPath.GetTempPath() & "certutil-out-" & Replace(CStr(DateTime()), ":", "") & ".txt"
+         End If
+         Dim cmd As String = "cmd.exe /d /c " & me.ExePath.Quoted() & " " & Trim(pArgs) & " > " & outFile.Quoted() & " 2>&1"
+         Dim proc As New TWinProcess()
+         Try
+            proc.Run(cmd)
+         Catch ex As Exception
+            proc.Free()
+            Throw New Exception("Falha ao executar certutil: " & ex._GetMessage())
+         End Try
+         proc.Free()
+         If Not IO.File.Exists(outFile) Then
+            CaptureViaFile = list
+            Exit Function
+         End If
+         Try
+            content = TFile.ReadAllText(outFile)
+         Catch ex As Exception
+            content = ""
+         End Try
+         Try
+            TFile.Delete(outFile)
+         Catch ex As Exception
+         End Try
+         If content = "" Then
+            CaptureViaFile = list
+            Exit Function
+         End If
+         raw = New StringList()
+         raw.Text = content
+         For i = 0 To raw.Count - 1
+            If Trim(raw.Strings(i)) <> "" Then
+               list.Add(raw.Strings(i))
+            End If
+         Next
+         raw.Free()
+         CaptureViaFile = list
       End Function
 
       Function Encode(pInFile As String, pOutFile As String) As Integer

@@ -100,6 +100,7 @@ Namespace mod_certificate
             Install = me
             Exit Function
          End If
+         Dim beforeKeys As StringList = me.SnapshotKeyThumbprints()
          Dim args As String = TCertUtil.Instance().Prefix(me._location, "-f -p " & me._pass.Quoted() & " -importpfx " & me._store.AsString & " " & me._path.Quoted())
          If Trim(pModifiers) <> "" Then
             args = args & " " & Trim(pModifiers)
@@ -107,9 +108,85 @@ Namespace mod_certificate
          TCertUtil.Instance().ExecChecked(args, "Nao foi possivel importar o certificado no store do Windows.")
          me._installed = True
          me._cleaned = False
+         me.ResolveLeafFromStore(beforeKeys)
+         beforeKeys.Free()
          me._locator = me.BuildLocator()
          Install = me
       End Function
+
+      Private Function SnapshotKeyThumbprints() As StringList
+         Dim lines As StringList = TCertUtil.Instance().Exec(TCertUtil.Instance().Prefix(me._location, "-store " & me._store.AsString))
+         Dim hashes As New StringList()
+         Dim block As New StringList()
+         Dim i As Integer
+         For i = 0 To lines.Count - 1
+            If TCertDump.IsCertHeader(lines.Strings(i)) Then
+               me.CollectKeyHashFromBlock(block, hashes)
+               block.Clear()
+            Else
+               block.Add(lines.Strings(i))
+            End If
+         Next
+         me.CollectKeyHashFromBlock(block, hashes)
+         block.Free()
+         lines.Free()
+         SnapshotKeyThumbprints = hashes
+      End Function
+
+      Private Sub CollectKeyHashFromBlock(pBlock As StringList, pHashes As StringList)
+         Dim hash As String
+         If pBlock.Count = 0 Then
+            Exit Sub
+         End If
+         If TCertDump.BlockMissingPrivateKey(pBlock) Then
+            Exit Sub
+         End If
+         If TCertDump.IsRootIndicatorLine(pBlock.Text) Then
+            Exit Sub
+         End If
+         If TCertDump.BlockContains(pBlock, "Certificado raiz") Or TCertDump.BlockContains(pBlock, "Root Certificate") Then
+            Exit Sub
+         End If
+         hash = TCertDump.NormalizeHash(TCertDump.FirstDumpField(pBlock, "Hash Cert(sha1)", "Cert Hash(sha1)"))
+         If hash = "" Then
+            Exit Sub
+         End If
+         If pHashes.IndexOf(hash) >= 0 Then
+            Exit Sub
+         End If
+         pHashes.Add(hash)
+      End Sub
+
+      Private Sub ResolveLeafFromStore(pBeforeKeys As StringList)
+         Dim afterKeys As StringList = me.SnapshotKeyThumbprints()
+         Dim i As Integer
+         Dim found As String = ""
+         For i = 0 To afterKeys.Count - 1
+            If pBeforeKeys.IndexOf(afterKeys.Strings(i)) < 0 Then
+               found = afterKeys.Strings(i)
+               Exit For
+            End If
+         Next
+         If found = "" Then
+            If me._hasPrivateKey And (Not me._isRoot) Then
+               afterKeys.Free()
+               Exit Sub
+            End If
+            If afterKeys.Count > 0 Then
+               found = afterKeys.Strings(afterKeys.Count - 1)
+            End If
+         End If
+         afterKeys.Free()
+         If found = "" Then
+            Exit Sub
+         End If
+         Dim detail As StringList = TCertUtil.Instance().Exec(TCertUtil.Instance().Prefix(me._location, "-store " & me._store.AsString & " " & found.Quoted()))
+         me.ApplyDump(detail)
+         me._hasPrivateKey = Not TCertDump.BlockMissingPrivateKey(detail)
+         me._installed = True
+         me._cleaned = False
+         detail.Free()
+      End Sub
 
       Sub ApplyDump(pLines As StringList)
          me._subject = TCertDump.FirstDumpField(pLines, "Requerente", "Subject")
