@@ -21,7 +21,8 @@ Namespace http_winhttp
          Try
             If Assigned(pReq.Certificate) Then
                If pReq.Certificate.Use And pReq.Certificate.Path <> "" Then
-                  pReq.Certificate.Install()
+                  ' NoRoot: keep CA/root out of MY so SetClientCertificate cannot bind to a chain CN.
+                  pReq.Certificate.Install("NoRoot")
                End If
             End If
 
