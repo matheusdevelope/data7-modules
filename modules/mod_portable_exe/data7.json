@@ -1,11 +1,11 @@
 {
   "nome": "mod_portable_exe",
   "language": "Basic",
-  "version": "2.0.0.0",
+  "version": "2.0.0.1",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Administrador",
-    "versao": "2.0.0.0",
+    "versao": "2.0.0.1",
     "informacoes": "Projeto mod_portable_exe criado no VS Code",
     "codEmpresa": 1,
     "codFilial": 1,
@@ -127,8 +127,8 @@
     }
   },
   "dependencies": {
-    "mod_io": "1.0.0.0",
-    "mod_win_process": "1.0.0.0"
+    "mod_io": "1.0.0.2",
+    "mod_win_process": "1.0.0.2"
   },
   "module": {
     "enabled": true,
