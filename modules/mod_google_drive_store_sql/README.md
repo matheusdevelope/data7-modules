@@ -70,6 +70,7 @@ Shared Function ConnectKey(pCod As Integer, pTitulo As String = "", pInteractive
 
 Shared Function Add(pTitulo As String = "Google Drive", pInteractive As Boolean = True) As GoogleAuthService
    ' copies ClientId/secret from ResolveConfig, AccountId empty, Open(..., pInsertNew=True)
+   ' persists typed OAuth credentials back onto the new row after interactive setup
    ' if OAuth fails, deletes the new row when it still has no tokens
 
 Shared Function Open(pConfig As GoogleAuthConfig = Null, pTitulo As String = "", pInsertNew As Boolean = False, pCod As Integer = 0) As GoogleDriveTokenStoreSql

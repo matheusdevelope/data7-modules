@@ -236,8 +236,49 @@ Namespace google_drive_sql_stores
             GoogleDriveSqlStores.DropConfig(cfg)
             Throw New Exception(ex._GetMessage())
          End Try
+         GoogleDriveSqlStores.SyncCredentials(boundCod, cfg)
          RunConnect = auth
       End Function
+
+      Shared Sub SyncCredentials(pCod As Integer, pConfig As GoogleAuthConfig)
+         Dim row As TConfiguracaoGoogleDrive
+         Dim clientId As String
+         Dim clientSecret As String
+         If pCod <= 0 Then
+            Exit Sub
+         End If
+         If Not Assigned(pConfig) Then
+            Exit Sub
+         End If
+         clientId = Trim(pConfig.Credentials.ClientId)
+         clientSecret = Trim(pConfig.Credentials.ClientSecret)
+         If clientId = "" Then
+            Exit Sub
+         End If
+         row = TConfiguracaoGoogleDrive.FindByKey(pCod)
+         If Not Assigned(row) Then
+            Exit Sub
+         End If
+         If (Trim(row.ClientId) = "") Or (Trim(row.ClientSecret) = "") Then
+            row.ClientId = clientId
+            If clientSecret <> "" Then
+               row.ClientSecret = clientSecret
+            End If
+            If (Trim(row.Scopes) = "") And (pConfig.Scopes.Count() > 0) Then
+               row.Scopes = pConfig.Scopes.AsQuery()
+            End If
+            If (pConfig.CallbackPort > 0) And (row.CallbackPort <= 0) Then
+               row.CallbackPort = pConfig.CallbackPort
+            End If
+            If Trim(row.Email) <> "" Then
+               row.StoreKey = clientId & "|" & Trim(row.Email)
+            Else
+               row.StoreKey = clientId & "|"
+            End If
+            row.Update()
+         End If
+         row.Free()
+      End Sub
 
       Shared Sub DiscardIncomplete(pCod As Integer)
          Dim row As TConfiguracaoGoogleDrive

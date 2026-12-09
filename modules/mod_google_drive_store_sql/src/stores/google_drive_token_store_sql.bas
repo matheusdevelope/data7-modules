@@ -48,6 +48,7 @@ Namespace google_drive_token_store_sql
          Dim row As TConfiguracaoGoogleDrive
          Dim created As Boolean
          Dim titleValue As String
+         Dim savedScopes As String
          created = False
          row = me.RowForKey(pKey)
          If Not Assigned(row) Then
@@ -69,8 +70,12 @@ Namespace google_drive_token_store_sql
          End If
          row.StoreKey = Trim(pKey)
          If Assigned(me._config) Then
-            If Trim(row.ClientId) = "" Then
+            If (Trim(row.ClientId) = "") And (Trim(me._config.Credentials.ClientId) <> "") Then
+               savedScopes = Trim(row.Scopes)
                GoogleDriveTokenMapper.ApplyConfig(row, me._config)
+               If savedScopes <> "" Then
+                  row.Scopes = savedScopes
+               End If
             End If
             If Trim(pKey) <> "" Then
                row.StoreKey = Trim(pKey)

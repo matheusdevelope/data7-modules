@@ -85,6 +85,7 @@ Namespace google_drive_store_sql_tests
             me.TestConnectReusesSqlStore()
             me.TestTwoKeysAndList()
             me.TestAddDoesNotReplace()
+            me.TestSyncCredentialsAfterEmptyOpen()
          Catch ex As Exception
             me.AssertTrue(False, "suite aborted: " & ex._GetMessage())
          End Try
@@ -456,6 +457,37 @@ Namespace google_drive_store_sql_tests
          addedStore.Free()
          firstStore.Free()
          cfg.Free()
+      End Sub
+
+      Sub TestSyncCredentialsAfterEmptyOpen()
+         print("-- sync credentials after empty open")
+         Dim cfg As GoogleAuthConfig
+         Dim tokenStore As GoogleDriveTokenStoreSql
+         Dim tokens As GoogleTokenSet
+         Dim row As TConfiguracaoGoogleDrive
+         Dim rebuilt As GoogleAuthConfig
+         GoogleDriveSqlStores.Migrate()
+         me.CleanupRows()
+         cfg = New GoogleAuthConfig()
+         GoogleDriveSqlStores.ApplyDriveScopes(cfg)
+         tokenStore = GoogleDriveSqlStores.Open(cfg, "First Setup", True)
+         tokens = me.SampleTokens()
+         tokenStore.Save("late-cid|", tokens)
+         cfg.Credentials.ClientId = "late-cid"
+         cfg.Credentials.ClientSecret = "late-secret"
+         GoogleDriveSqlStores.SyncCredentials(tokenStore.BoundCod(), cfg)
+         row = TConfiguracaoGoogleDrive.FindByKey(tokenStore.BoundCod())
+         me.AssertEq(row.ClientId, "late-cid", "synced client id")
+         me.AssertEq(row.ClientSecret, "late-secret", "synced client secret")
+         me.AssertEq(row.StoreKey, "late-cid|", "synced store key")
+         rebuilt = GoogleDriveSqlStores.ConfigOfKey(row.CodConfiguracaoGoogleDrive)
+         me.AssertEq(rebuilt.Credentials.ClientId, "late-cid", "config of key after sync")
+         me.AssertEq(rebuilt.Credentials.ClientSecret, "late-secret", "config secret after sync")
+         rebuilt.Free()
+         row.Free()
+         tokens.Free()
+         tokenStore.Free()
+         GoogleDriveSqlStores.DropConfig(cfg)
       End Sub
 
       Sub TestAuthInjection()
