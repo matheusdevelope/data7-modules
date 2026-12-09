@@ -59,10 +59,10 @@ Namespace google_auth_form
          me.ApplyModeUi()
       End Sub
 
-      Shared Function ForSetup(pTitle As String = "Autenticação Google", pStore As GoogleTokenStore = Null, pOwnsStore As Boolean = False) As GoogleAuthForm
+      Shared Function ForSetup(pTitle As String = "Autenticação Google", pStore As GoogleTokenStore = Null, pOwnsStore As Boolean = False, pConfig As GoogleAuthConfig = Null) As GoogleAuthForm
          Dim setupForm As New GoogleAuthForm(pTitle)
-         If Assigned(pStore) Then
-            setupForm.Configure(GoogleAuthUiMode.Editable(), Null, "", pStore, pOwnsStore)
+         If Assigned(pStore) Or Assigned(pConfig) Then
+            setupForm.Configure(GoogleAuthUiMode.Editable(), pConfig, "", pStore, pOwnsStore)
          End If
          ForSetup = setupForm
       End Function
@@ -236,8 +236,12 @@ Namespace google_auth_form
          If Not Assigned(me.TxtClientId) Then
             Exit Sub
          End If
-         me.TxtClientId.Text = me._suppliedConfig.Credentials.ClientId
-         me.TxtClientSecret.Text = me._suppliedConfig.Credentials.ClientSecret
+         If Trim(me._suppliedConfig.Credentials.ClientId) <> "" Then
+            me.TxtClientId.Text = me._suppliedConfig.Credentials.ClientId
+         End If
+         If Trim(me._suppliedConfig.Credentials.ClientSecret) <> "" Then
+            me.TxtClientSecret.Text = me._suppliedConfig.Credentials.ClientSecret
+         End If
          If me._suppliedConfig.Scopes.Count() > 0 Then
             me.TxtScopes.Text = me._suppliedConfig.Scopes.AsQuery()
          End If
@@ -301,8 +305,19 @@ Namespace google_auth_form
          cfg.Credentials.ClientId = Trim(me.TxtClientId.Text)
          cfg.Credentials.ClientSecret = Trim(me.TxtClientSecret.Text)
          cfg.Scopes.AddMany(me.TxtScopes.Text)
-         cfg.CallbackPort = 8085
-         cfg.RedirectUri = "http://localhost:8085/"
+         If Assigned(me._suppliedConfig) Then
+            If me._suppliedConfig.CallbackPort > 0 Then
+               cfg.CallbackPort = me._suppliedConfig.CallbackPort
+            End If
+            cfg.RedirectUri = me._suppliedConfig.ResolveRedirectUri()
+            If Trim(me._suppliedConfig.Prompt) <> "" Then
+               cfg.Prompt = me._suppliedConfig.Prompt
+            End If
+            cfg.AccountId = me._suppliedConfig.AccountId
+         Else
+            cfg.CallbackPort = 8085
+            cfg.RedirectUri = "http://localhost:8085/"
+         End If
          BuildConfig = cfg
       End Function
 
@@ -322,6 +337,11 @@ Namespace google_auth_form
          If me.IsEditable() Or Not Assigned(me._suppliedConfig) Then
             me._cfg = me.BuildConfig()
             me._ownsCfg = True
+            If Assigned(me._suppliedConfig) Then
+               me._suppliedConfig.Credentials.ClientId = me._cfg.Credentials.ClientId
+               me._suppliedConfig.Credentials.ClientSecret = me._cfg.Credentials.ClientSecret
+               me._suppliedConfig.Scopes.AddMany(me.TxtScopes.Text)
+            End If
          Else
             me._cfg = me._suppliedConfig
             me._ownsCfg = False

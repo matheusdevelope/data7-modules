@@ -1,17 +1,17 @@
 {
   "nome": "mod_google_auth",
   "language": "Basic",
-  "version": "1.0.0.2",
+  "version": "1.0.0.3",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Administrador",
-    "versao": "1.0.0.2",
+    "versao": "1.0.0.3",
     "informacoes": "Google OAuth 2.0 authentication module (user consent, token refresh, pluggable stores)",
     "codEmpresa": 1,
     "codFilial": 1,
     "nomeUsuario": "Administrador",
     "preScript": "",
-    "identificacaoBancoDados": "C8B7BB68-6D98-44C1-9D37-3456E62FA3C0"
+    "identificacaoBancoDados": "8CDCE051-A6F4-40CE-BAB5-E41046507642"
   },
   "build": {
     "optimization": {
@@ -52,7 +52,7 @@
   },
   "virtualFolders": [
     {
-      "nome": "Unidades (93)",
+      "nome": "Unidades (95)",
       "id": "{D26E6FE8-16DE-4E69-80A1-14B3F36509E2}",
       "pastaId": "",
       "aberta": "Sim"
@@ -302,12 +302,24 @@
       "id": "{51190E72-7F79-46D5-87B4-FEDF97F545D7}",
       "pastaId": "{D538A25A-2048-4EF0-8572-B4783141853C}",
       "aberta": "Nao"
+    },
+    {
+      "nome": "mod_win_process",
+      "id": "{3573219A-4648-40DD-A09B-960F17F5DBFF}",
+      "pastaId": "{C362F4D5-DB1C-4B70-84DC-C4A0903370DD}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "tests",
+      "id": "{6076D638-829C-4537-BD5E-DAB4C9660550}",
+      "pastaId": "{3573219A-4648-40DD-A09B-960F17F5DBFF}",
+      "aberta": "Nao"
     }
   ],
   "modulesMetadata": {
     "google_auth_form": {
       "nome": "google_auth_form",
-      "aberto": true,
+      "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{A607C9EF-18B5-4AFE-C792-9E5F607182A3}"
     },
@@ -499,15 +511,15 @@
     },
     "google_auth_tests": {
       "nome": "google_auth_tests",
-      "aberto": true,
+      "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{B718DAF0-29C6-4B0F-D8A3-0F60718293B4}"
     }
   },
   "dependencies": {
-    "mod_http": "2.1.3.0",
+    "mod_http": "2.1.3.1",
     "mod_winapi": "1.0.0.0",
-    "mod_certificate": "1.0.0.0"
+    "mod_certificate": "1.0.0.5"
   },
   "module": {
     "enabled": true,

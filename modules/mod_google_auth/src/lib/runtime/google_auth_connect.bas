@@ -71,7 +71,7 @@ Namespace google_auth_connect
       End Sub
 
       Shared Sub RunSetupForm(pConfig As GoogleAuthConfig, pStore As GoogleTokenStore, pTitle As String)
-         Dim setupForm As GoogleAuthForm = GoogleAuthForm.ForSetup(pTitle, pStore, False)
+         Dim setupForm As GoogleAuthForm = GoogleAuthForm.ForSetup(pTitle, pStore, False, pConfig)
          Dim sessionResult As GoogleAuthSessionResult = Null
          Try
             sessionResult = setupForm.Execute()

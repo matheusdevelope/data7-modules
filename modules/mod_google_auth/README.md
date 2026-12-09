@@ -159,7 +159,7 @@ The setup screen is optional. Authorization itself always opens the Google brows
 | --- | --- | --- |
 | **Headless** | `GoogleAuthForm.RunHeadless(config, store)` | No form. Opens the browser, waits on loopback, returns `GoogleAuthSessionResult`. Same as `GoogleAuthService.Load` + `Authorize()`. |
 | **Locked** | `GoogleAuthForm.ForConsent(config, store)` or `ForConsent(config, storePath)` | Form opens with Client ID, secret and scopes filled and **disabled**. User only clicks Autorizar / Extrair. On success the form **closes** and `Execute()` returns the result. Prefer the store overload so tokens go to SQL/memory/JSON without a file path. |
-| **Editable** | `New GoogleAuthForm()` / `ForSetup(title)` / `ForSetup(title, store)` | Setup UI: user types credentials, window stays open. With an injected store, tokens are saved there and `google-oauth.json` is **not** written. |
+| **Editable** | `New GoogleAuthForm()` / `ForSetup(title)` / `ForSetup(title, store)` / `ForSetup(title, store, ownsStore, config)` | Setup UI: user types credentials, window stays open. When `config` is supplied, scopes/redirect are pre-filled and typed credentials are synced back into `config` before `Authorize()` so injected stores receive them on `Save`. With an injected store, `google-oauth.json` is **not** written. |
 
 ```basic
 Imports google_auth_form
