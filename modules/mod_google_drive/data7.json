@@ -1,17 +1,17 @@
 {
   "nome": "mod_google_drive",
   "language": "Basic",
-  "version": "1.0.0.0",
+  "version": "1.0.0.1",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Matheus",
-    "versao": "1.0.0.0",
+    "versao": "1.0.0.1",
     "informacoes": "Google Drive API v3 core engine (files CRUD, resumable upload, download, permissions, about)",
     "codEmpresa": 1,
     "codFilial": 1,
     "nomeUsuario": "Matheus",
     "preScript": "",
-    "identificacaoBancoDados": "C8B7BB68-6D98-44C1-9D37-3456E62FA3C0"
+    "identificacaoBancoDados": "8CDCE051-A6F4-40CE-BAB5-E41046507642"
   },
   "build": {
     "optimization": {
@@ -52,7 +52,7 @@
   },
   "virtualFolders": [
     {
-      "nome": "Unidades (132)",
+      "nome": "Unidades (134)",
       "id": "{5D72B274-641D-4A59-B766-79E976C31D2B}",
       "pastaId": "",
       "aberta": "Sim"
@@ -374,6 +374,18 @@
       "id": "{1E606E1D-C256-46EA-B7D7-64365FA71C34}",
       "pastaId": "{1403E374-F8AE-421F-8B65-1885DF73A3A7}",
       "aberta": "Nao"
+    },
+    {
+      "nome": "mod_win_process",
+      "id": "{7A6ED8C0-A0A9-46C7-BD65-6D993259B890}",
+      "pastaId": "{372BCBF8-D2DA-490F-AAEB-2F3B073434E2}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "tests",
+      "id": "{7C4432BA-02C6-4ED8-8F7B-2288AA5D4EA9}",
+      "pastaId": "{7A6ED8C0-A0A9-46C7-BD65-6D993259B890}",
+      "aberta": "Nao"
     }
   ],
   "modulesMetadata": {
@@ -487,7 +499,7 @@
     },
     "google_drive_upload_session": {
       "nome": "google_drive_upload_session",
-      "aberto": true,
+      "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{B43C6E50-8287-46C9-9E23-FCD34F1C51EA}"
     },
@@ -553,7 +565,7 @@
     },
     "google_drive_uploader": {
       "nome": "google_drive_uploader",
-      "aberto": true,
+      "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{7D93AA9A-424F-4300-8F10-E80AC9ED5CAB}"
     },
@@ -571,13 +583,13 @@
     },
     "google_drive_about_resource": {
       "nome": "google_drive_about_resource",
-      "aberto": true,
+      "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{F2131708-860E-42E8-917B-66B71695A557}"
     },
     "google_drive_files": {
       "nome": "google_drive_files",
-      "aberto": true,
+      "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{F2131708-860E-42E8-917B-66B71695A557}"
     },
@@ -601,7 +613,7 @@
     },
     "google_drive_tests": {
       "nome": "google_drive_tests",
-      "aberto": true,
+      "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{86223C9E-0DF6-4C41-B25D-62FC8F7EC51C}"
     },
