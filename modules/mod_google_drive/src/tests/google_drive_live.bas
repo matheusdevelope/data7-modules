@@ -13,8 +13,6 @@ Imports google_auth_token_set
 Imports google_drive
 Imports google_drive_config
 Imports google_drive_about
-Imports google_drive_about_resource
-Imports google_drive_user
 Imports google_drive_file
 Imports google_drive_file_list
 Imports google_drive_files
@@ -23,7 +21,6 @@ Imports google_drive_query
 Imports google_drive_scopes
 Imports google_drive_upload_options
 Imports google_drive_download_options
-Imports google_drive_progress
 Imports google_drive_json
 Imports google_drive_integrity
 Imports google_drive_live_coverage

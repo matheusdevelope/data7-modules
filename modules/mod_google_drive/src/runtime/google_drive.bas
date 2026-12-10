@@ -14,7 +14,6 @@ Imports google_drive_uploader
 Imports google_drive_downloader
 Imports google_drive_capabilities
 Imports google_drive_errors
-Imports google_drive_enums
 
 Namespace google_drive
 
