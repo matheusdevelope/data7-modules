@@ -1,7 +1,6 @@
 Imports Data7
 Imports TablesSchema
 Imports TablesTable
-Imports TablesSql
 Imports TablesField
 
 Namespace configuracao_google_drive

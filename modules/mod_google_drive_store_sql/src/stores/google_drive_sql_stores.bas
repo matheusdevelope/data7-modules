@@ -1,11 +1,9 @@
 Imports TFile
 Imports TPath
 Imports TDirectory
-Imports Collections
 Imports mod_tobject
 Imports google_auth
 Imports google_auth_config
-Imports google_auth_store
 Imports google_auth_connect
 Imports google_drive_scopes
 Imports configuracao_google_drive

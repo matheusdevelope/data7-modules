@@ -1,15 +1,15 @@
 {
   "nome": "mod_google_drive_store_sql",
   "language": "Basic",
-  "version": "1.0.0.3",
+  "version": "1.0.0.4",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Matheus",
-    "versao": "1.0.0.3",
+    "versao": "1.0.0.4",
     "informacoes": "Projeto mod_google_drive_store_sql criado no VS Code",
     "codEmpresa": 1,
     "codFilial": 1,
-    "nomeUsuario": "Matheus",
+    "nomeUsuario": "Administrador",
     "preScript": "",
     "identificacaoBancoDados": "8CDCE051-A6F4-40CE-BAB5-E41046507642"
   },
@@ -487,7 +487,7 @@
     }
   },
   "dependencies": {
-    "mod_google_drive": "1.0.0.0",
+    "mod_google_drive": "1.0.0.2",
     "mod_table": "1.0.0.8",
     "mod_google_auth": "1.0.0.3"
   },
