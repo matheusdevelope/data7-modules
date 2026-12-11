@@ -44,7 +44,7 @@ _valor.DecimalPlaces = 2
 _valor.DisplayFormat = ",0.00"
 
 Dim _combo As New TComboEditor(_page, "Situação")
-_combo.ListaOpcoes = "A=Ativo,I=Inativo"
+_combo.ListaOpcoes = """Ativo=A"";""Inativo=I"";""Status Indefinido=SI"";""NaoSei=N S"""
 
 Dim _cpf As New TCPFEditor(_page, "CPF")
 _cpf.Text = "39053344705"
@@ -337,7 +337,7 @@ Calculator-style native. `AsDouble As Extended` is `CDbl(Text)` / `Text = CStr(p
 ### `TComboEditor` (`HComboBox`)
 
 ```bas
-Property ListaOpcoes As String            ' e.g. "A=Ativo,I=Inativo"
+Property ListaOpcoes As String            ' "Description=Value" pairs in double quotes separated by ;
 Property ValueList As TStringList         ' Set copies .Text into native ValueList
 Property ValueSelect As String
 Property SelectedItem As Integer
@@ -346,7 +346,14 @@ Property Items As TStrings
 Property NameSelect As String             ' Get only: Items.Strings(SelectedItem) when in range; else ""
 ```
 
-`Text` is `ValueSelect`. `OnApply` writes `ListaOpcoes` when non-empty.
+`ListaOpcoes` must receive `Description=Value` pairs encapsulated in double quotes and separated by `;`, e.g.:
+
+```bas
+' Runtime value: "Ativo=A";"Inativo=I";"Status Indefinido=SI";"NaoSei=N S"
+_combo.ListaOpcoes = """Ativo=A"";""Inativo=I"";""Status Indefinido=SI"";""NaoSei=N S"""
+```
+
+The setter normalizes `;`-separated entries so any unquoted `Description=Value` item is automatically wrapped in double quotes before writing to `Control.ListaOpcoes`. `Text` is `ValueSelect`. `OnApply` writes `ListaOpcoes` when non-empty.
 
 ### `TCheckEditor` (`CheckBox`)
 
@@ -687,6 +694,6 @@ There is nothing to register. Import your namespace and `New` the class on a `TW
 - `TDocEditor` and `TCNPJEditor` / `TCEPEditor` steal `OnValidate` / `OnButtonClick` in `New`. Replacing those properties drops built-in validation or lookup. Use `ValidateValue`, `OnLoadData`, and `_rejectLeave`.
 - `TIntegerEditor` forces `DecimalPlaces = 0` after `Apply`. `TImageEditor` forces `EditorHeight = 400` after `Apply`. `TTimeEditor` forces mask `"99:99:99"` in `OnApply`. `TSearchEditor` forces lookup width 58 after `CreateControl`.
 - `TMemoEditor` lives in `mod_editors_memo`. Import that namespace so the name does not bind to the native `MemoTextBox` alias.
-- `TCheckEditor.Text` is the `"S"` / `"N"` contract. `TComboEditor.Text` is `ValueSelect` (the key in `A=Ativo,I=Inativo`), not the caption; `NameSelect` is the caption.
+- `TCheckEditor.Text` is the `"S"` / `"N"` contract. `TComboEditor.Text` is `ValueSelect` (the value in `"Ativo=A";"Inativo=I"`), not the caption; `NameSelect` is the caption.
 - `TSearchEditor.PesquisaIncremental` and `TipoPesquisa` are public fields filled from `TEditorProps` and never copied onto `Control` here. `TEditorProps.ShowTime` / `TimeOnly` / `EditorAlignment` are unused or storage-only.
 - `src/Principal.bas` is a visual demo (`Demo1()` then `_form.Show()`). There is no `TXxxTests.RunAll` in this project.

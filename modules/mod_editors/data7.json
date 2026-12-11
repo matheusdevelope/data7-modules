@@ -1,17 +1,17 @@
 {
   "nome": "mod_editors",
   "language": "Basic",
-  "version": "1.0.0.2",
+  "version": "1.0.0.3",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Matheus",
-    "versao": "1.0.0.2",
+    "versao": "1.0.0.3",
     "informacoes": "Lib de editores padrões para o Data7",
     "codEmpresa": 1,
     "codFilial": 1,
     "nomeUsuario": "Matheus",
     "preScript": "",
-    "identificacaoBancoDados": "C8B7BB68-6D98-44C1-9D37-3456E62FA3C0"
+    "identificacaoBancoDados": "8CDCE051-A6F4-40CE-BAB5-E41046507642"
   },
   "build": {
     "optimization": {
@@ -52,7 +52,7 @@
   },
   "virtualFolders": [
     {
-      "nome": "Unidades (51)",
+      "nome": "Unidades (57)",
       "id": "{76B2C6E6-CDE0-42F3-9770-0F1FEBC28200}",
       "pastaId": "",
       "aberta": "Sim"
@@ -164,6 +164,30 @@
       "id": "{7F31DAB7-357E-4A31-BCFC-F9B1CF108ACA}",
       "pastaId": "{11C74592-FB06-4988-8F16-3FE711212781}",
       "aberta": "Nao"
+    },
+    {
+      "nome": "mod_portable_exe",
+      "id": "{29E76826-8375-479E-B253-633C0956CEC4}",
+      "pastaId": "{3C8B7E32-FC6F-46E2-AEEE-93AFC69FC035}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "tests",
+      "id": "{9C5C38DE-9437-4F21-A928-E48ADC36231F}",
+      "pastaId": "{29E76826-8375-479E-B253-633C0956CEC4}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "mod_win_process",
+      "id": "{602F6528-2496-44DB-8F11-18BDFC2B3580}",
+      "pastaId": "{3C8B7E32-FC6F-46E2-AEEE-93AFC69FC035}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "tests",
+      "id": "{F1E28BB5-DCEA-46B5-931A-52CF8F1D79A7}",
+      "pastaId": "{602F6528-2496-44DB-8F11-18BDFC2B3580}",
+      "aberta": "Nao"
     }
   ],
   "modulesMetadata": {
@@ -181,7 +205,7 @@
     },
     "mod_editors_combo": {
       "nome": "mod_editors_combo",
-      "aberto": false,
+      "aberto": true,
       "ordemAbertura": 0,
       "pastaId": "{34BBBD3A-DA97-487F-8316-A98640757A3B}"
     },
@@ -194,12 +218,6 @@
     "mod_editors_datetime": {
       "nome": "mod_editors_datetime",
       "aberto": false,
-      "ordemAbertura": 0,
-      "pastaId": "{34BBBD3A-DA97-487F-8316-A98640757A3B}"
-    },
-    "mod_editors_image": {
-      "nome": "mod_editors_image",
-      "aberto": true,
       "ordemAbertura": 0,
       "pastaId": "{34BBBD3A-DA97-487F-8316-A98640757A3B}"
     },
@@ -263,74 +281,14 @@
       "ordemAbertura": 0,
       "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"
     },
-    "mod_editors_cnh": {
-      "nome": "mod_editors_cnh",
-      "aberto": false,
-      "ordemAbertura": 0,
-      "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"
-    },
     "mod_editors_cnpj": {
       "nome": "mod_editors_cnpj",
       "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"
     },
-    "mod_editors_cpf": {
-      "nome": "mod_editors_cpf",
-      "aberto": false,
-      "ordemAbertura": 0,
-      "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"
-    },
-    "mod_editors_cpf_cnpj": {
-      "nome": "mod_editors_cpf_cnpj",
-      "aberto": false,
-      "ordemAbertura": 0,
-      "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"
-    },
     "mod_editors_docs": {
       "nome": "mod_editors_docs",
-      "aberto": false,
-      "ordemAbertura": 0,
-      "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"
-    },
-    "mod_editors_email": {
-      "nome": "mod_editors_email",
-      "aberto": false,
-      "ordemAbertura": 0,
-      "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"
-    },
-    "mod_editors_gtin": {
-      "nome": "mod_editors_gtin",
-      "aberto": false,
-      "ordemAbertura": 0,
-      "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"
-    },
-    "mod_editors_ie": {
-      "nome": "mod_editors_ie",
-      "aberto": false,
-      "ordemAbertura": 0,
-      "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"
-    },
-    "mod_editors_placa": {
-      "nome": "mod_editors_placa",
-      "aberto": false,
-      "ordemAbertura": 0,
-      "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"
-    },
-    "mod_editors_renavam": {
-      "nome": "mod_editors_renavam",
-      "aberto": false,
-      "ordemAbertura": 0,
-      "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"
-    },
-    "mod_editors_site": {
-      "nome": "mod_editors_site",
-      "aberto": false,
-      "ordemAbertura": 0,
-      "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"
-    },
-    "mod_editors_suframa": {
-      "nome": "mod_editors_suframa",
       "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{98F98F4F-8F56-4E7F-A040-AF6ECCE8A585}"

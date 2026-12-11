@@ -1,8 +1,8 @@
 Imports Forms
 Imports mod_editors
-Imports mod_editors_docs
 Imports mod_editors_cnpj
 Imports mod_validators
+Imports mod_validators_docs
 
 Namespace mod_editors_cpf_cnpj
 

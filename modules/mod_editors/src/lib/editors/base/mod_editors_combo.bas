@@ -21,8 +21,61 @@ Namespace mod_editors_combo
       End Property
 
       Private Sub _setListaOpcoes(pValue As String)
-         me.Control.ListaOpcoes = pValue
+         me.Control.ListaOpcoes = me._normalizeListaOpcoes(pValue)
       End Sub
+
+      Private Function _normalizeListaOpcoes(pValue As String) As String
+         Dim raw As String = Trim(pValue)
+         If raw = "" Then
+            _normalizeListaOpcoes = ""
+            Exit Function
+         End If
+
+         Dim quoteChar As String = Chr(34)
+         Dim result As String = ""
+         Dim current As String = ""
+         Dim ch As String = ""
+         Dim entry As String = ""
+         Dim inQuotes As Boolean = False
+         Dim totalLen As Integer = Len(raw)
+         Dim idx As Integer = 1
+
+         While idx <= totalLen
+            ch = Mid(raw, idx, 1)
+            If ch = quoteChar Then
+               inQuotes = Not inQuotes
+               current = current & ch
+            ElseIf ch = ";" And Not inQuotes Then
+               entry = Trim(current)
+               If entry <> "" Then
+                  If Not (Len(entry) >= 2 And Mid(entry, 1, 1) = quoteChar And Mid(entry, Len(entry), 1) = quoteChar) Then
+                     entry = quoteChar & entry & quoteChar
+                  End If
+                  If result <> "" Then
+                     result = result & ";"
+                  End If
+                  result = result & entry
+               End If
+               current = ""
+            Else
+               current = current & ch
+            End If
+            idx = idx + 1
+         End While
+
+         entry = Trim(current)
+         If entry <> "" Then
+            If Not (Len(entry) >= 2 And Mid(entry, 1, 1) = quoteChar And Mid(entry, Len(entry), 1) = quoteChar) Then
+               entry = quoteChar & entry & quoteChar
+            End If
+            If result <> "" Then
+               result = result & ";"
+            End If
+            result = result & entry
+         End If
+
+         _normalizeListaOpcoes = result
+      End Function
 
       Property ValueList As TStringList
          Get

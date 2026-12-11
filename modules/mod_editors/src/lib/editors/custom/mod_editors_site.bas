@@ -1,7 +1,7 @@
 Imports Forms
 Imports mod_editors
 Imports mod_editors_docs
-Imports mod_validators
+Imports mod_validators_url
 
 Namespace mod_editors_site
 
