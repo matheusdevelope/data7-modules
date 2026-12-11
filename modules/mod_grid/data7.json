@@ -1,17 +1,17 @@
 {
   "nome": "mod_grid",
   "language": "Basic",
-  "version": "1.0.0.3",
+  "version": "1.0.0.4",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Matheus",
-    "versao": "1.0.0.3",
+    "versao": "1.0.0.4",
     "informacoes": "Wrapper sobre o grid nativo, adicionado suporte para tipagem de colunas, tipos e validação de dados.",
     "codEmpresa": 1,
     "codFilial": 1,
-    "nomeUsuario": "Matheus",
+    "nomeUsuario": "Administrador",
     "preScript": "",
-    "identificacaoBancoDados": "C8B7BB68-6D98-44C1-9D37-3456E62FA3C0"
+    "identificacaoBancoDados": "8CDCE051-A6F4-40CE-BAB5-E41046507642"
   },
   "build": {
     "optimization": {
@@ -49,7 +49,7 @@
   },
   "virtualFolders": [
     {
-      "nome": "Unidades (42)",
+      "nome": "Unidades (41)",
       "id": "{EA3F4A91-2EA7-420C-9EEE-16420ADC945D}",
       "pastaId": "",
       "aberta": "Sim"
@@ -208,13 +208,13 @@
     },
     "mod_grid_col": {
       "nome": "mod_grid_col",
-      "aberto": true,
+      "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{3EEF162D-9A07-4E58-ABAD-1E71F3F4B116}"
     },
     "mod_grid_data": {
       "nome": "mod_grid_data",
-      "aberto": true,
+      "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{3EEF162D-9A07-4E58-ABAD-1E71F3F4B116}"
     },
@@ -292,7 +292,7 @@
     },
     "mod_grid_editor_contract": {
       "nome": "mod_grid_editor_contract",
-      "aberto": true,
+      "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{613B3422-32CD-4194-A036-D431D3AB86F2}"
     },
@@ -322,7 +322,7 @@
     },
     "mod_grid_event_hub": {
       "nome": "mod_grid_event_hub",
-      "aberto": true,
+      "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{1E92CF12-B051-47A6-AD25-6868FC2D8A96}"
     },
@@ -358,17 +358,13 @@
     },
     "mod_grid_stress": {
       "nome": "mod_grid_stress",
-      "aberto": true,
+      "aberto": false,
       "ordemAbertura": 0,
       "pastaId": "{EA3F4A91-2EA7-420C-9EEE-16420ADC945D}"
     }
   },
   "dependencies": {
-    "mod_logger": "1.0.0.0",
-    "mod_tenum": "1.0.0.0",
-    "mod_tobject": "1.0.0.0",
-    "mod_tlist": "1.0.0.0",
-    "mod_matrix": "1.0.0.3"
+    "mod_matrix": "1.0.0.5"
   },
   "module": {
     "enabled": true,
