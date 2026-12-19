@@ -56,7 +56,7 @@ Namespace ftp_verify_service
          Try
             result = me.VerifyWith(pLocalPath, pRemotePath, options)
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             If ownsOptions Then
@@ -89,7 +89,7 @@ Namespace ftp_verify_service
          Try
             me.RunPlan(pLocalPath, remotePath, pOptions, result)
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             result.Free()
@@ -148,7 +148,7 @@ Namespace ftp_verify_service
                i = i + 1
             End While
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             offsets.Free()
@@ -272,7 +272,7 @@ Namespace ftp_verify_service
             localSource.Free()
             localSource = Null
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             hadError = True
@@ -352,7 +352,7 @@ Namespace ftp_verify_service
                End If
             End While
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             chunk.Free()

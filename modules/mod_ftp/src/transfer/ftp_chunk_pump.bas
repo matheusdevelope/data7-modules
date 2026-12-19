@@ -100,7 +100,7 @@ Namespace ftp_chunk_pump
                End If
             End While
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             chunk.Free()

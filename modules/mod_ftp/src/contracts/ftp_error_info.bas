@@ -1,12 +1,15 @@
 Imports mod_tobject
 Imports ftp_enums
+Imports ftp_exception
 
 ' Classifies caught exceptions without casting them.
 ' Runtime constraints:
+'  - Test the type with TypeOf(ex) Is FtpException, never by comparing ClassName() with a string:
+'    uglified builds rename classes, so the string no longer matches.
 '  - Helpers that accept Exception take it as their ONLY parameter and never forward it to another function.
 '  - Never cast an exception inside a helper; cast only at the Catch site when needed.
 '  - Never re-throw a caught Exception instance ("Throw ex") across cleanup blocks: capture its Message
-'    and ClassName at the Catch site and throw a new FtpException reconstructed from the text.
+'    and type (TypeOf) at the Catch site and throw a new FtpException reconstructed from the text.
 Namespace ftp_error_info
 
    Class FtpErrorInfo
@@ -17,8 +20,7 @@ Namespace ftp_error_info
             IsFtpException = False
             Exit Function
          End If
-         Dim className As String = pEx.ClassName()
-         IsFtpException = (className = "FtpException")
+         IsFtpException = (TypeOf(pEx) Is FtpException)
       End Function
 
       Shared Function MessageOf(pEx As Exception) As String
@@ -36,8 +38,7 @@ Namespace ftp_error_info
             KindNameOf = ""
             Exit Function
          End If
-         Dim className As String = pEx.ClassName()
-         If className <> "FtpException" Then
+         If Not (TypeOf(pEx) Is FtpException) Then
             KindNameOf = ""
             Exit Function
          End If
@@ -51,8 +52,7 @@ Namespace ftp_error_info
             KindOf = FtpErrorKind.Unknown()
             Exit Function
          End If
-         Dim className As String = pEx.ClassName()
-         If className <> "FtpException" Then
+         If Not (TypeOf(pEx) Is FtpException) Then
             KindOf = FtpErrorKind.Unknown()
             Exit Function
          End If

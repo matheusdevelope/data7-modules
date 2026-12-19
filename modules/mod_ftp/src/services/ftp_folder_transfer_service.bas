@@ -148,7 +148,7 @@ Namespace ftp_folder_transfer_service
                End If
             Next
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             If ownsOptions Then
@@ -199,7 +199,7 @@ Namespace ftp_folder_transfer_service
                   End If
                Catch ex As Exception
                   failedText = ex.Message
-                  If ex.ClassName() = "FtpException" Then
+                  If TypeOf(ex) Is FtpException Then
                      failedKind = FtpErrorInfo.KindFromText(failedText)
                   Else
                      failedKind = FtpErrorKind.Unknown()

@@ -58,7 +58,7 @@ Namespace ftp_transfer_service
          Try
             result = me.UploadWith(pLocalPath, pRemotePath, options, tracker)
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             tracker.Free()
@@ -93,7 +93,7 @@ Namespace ftp_transfer_service
          Try
             result = me.DownloadWith(pRemotePath, pLocalPath, options, tracker)
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             tracker.Free()
@@ -163,7 +163,7 @@ Namespace ftp_transfer_service
          Try
             isDone = me.RunAttempts(True, pLocalPath, remotePath, pOptions, pTracker, context, result, offset)
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             context.Free()
@@ -234,7 +234,7 @@ Namespace ftp_transfer_service
          Try
             isDone = me.RunAttempts(False, pLocalPath, remotePath, pOptions, pTracker, context, result, offset)
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             context.Free()
@@ -296,7 +296,7 @@ Namespace ftp_transfer_service
                End If
                finished = True
             Catch ex As Exception
-               errFtp = (ex.ClassName() = "FtpException")
+               errFtp = (TypeOf(ex) Is FtpException)
                errText = ex.Message
                errKind = FtpErrorInfo.KindFromText(errText)
                hadError = True
@@ -427,7 +427,7 @@ Namespace ftp_transfer_service
                sink = engine.OpenWrite(pRemotePath, pContext.Mode)
             End If
          Catch exOpen As Exception
-            errFtp = (exOpen.ClassName() = "FtpException")
+            errFtp = (TypeOf(exOpen) Is FtpException)
             errText = exOpen.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             source.Free()
@@ -462,7 +462,7 @@ Namespace ftp_transfer_service
             Try
                source = engine.OpenReadFrom(pRemotePath, pContext.Mode, pOffset)
             Catch exResume As Exception
-               errFtp = (exResume.ClassName() = "FtpException")
+               errFtp = (TypeOf(exResume) Is FtpException)
                errText = exResume.Message
                errKind = FtpErrorInfo.KindFromText(errText)
                refused = errFtp And errKind.IsValue(FtpErrorKind.NotSupported())
@@ -487,7 +487,7 @@ Namespace ftp_transfer_service
                sink = me._localFs.OpenWrite(pLocalPath)
             End If
          Catch exOpen As Exception
-            errFtp = (exOpen.ClassName() = "FtpException")
+            errFtp = (TypeOf(exOpen) Is FtpException)
             errText = exOpen.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             source.Free()
@@ -517,7 +517,7 @@ Namespace ftp_transfer_service
          Try
             isDone = pumper.Run(pSource, pSink, pContext)
          Catch exPump As Exception
-            errFtp = (exPump.ClassName() = "FtpException")
+            errFtp = (TypeOf(exPump) Is FtpException)
             errText = exPump.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             pSink.Free()
@@ -549,7 +549,7 @@ Namespace ftp_transfer_service
                engine.DownloadFile(pRemotePath, pLocalPath, pContext)
             End If
          Catch exWhole As Exception
-            errFtp = (exWhole.ClassName() = "FtpException")
+            errFtp = (TypeOf(exWhole) Is FtpException)
             errText = exWhole.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             If errFtp And errKind.IsValue(FtpErrorKind.Cancelled()) Then
@@ -602,7 +602,7 @@ Namespace ftp_transfer_service
          Try
             remoteSize = me._session.Engine().FileSize(pRemotePath)
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             If errFtp And (errKind.IsValue(FtpErrorKind.NotFound()) Or errKind.IsValue(FtpErrorKind.NotSupported())) Then

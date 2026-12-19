@@ -87,7 +87,7 @@ Namespace ftp_listing_service
          Try
             raw = me._session.Engine().ListDirectory(parentPath, "*")
          Catch ex As Exception
-            errFtp = (ex.ClassName() = "FtpException")
+            errFtp = (TypeOf(ex) Is FtpException)
             errText = ex.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             If errFtp And errKind.IsValue(FtpErrorKind.NotFound()) Then

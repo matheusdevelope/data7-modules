@@ -1,11 +1,11 @@
 {
   "nome": "mod_ftp",
   "language": "Basic",
-  "version": "1.0.0.0",
+  "version": "1.0.1.0",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Matheus",
-    "versao": "1.0.0.0",
+    "versao": "1.0.1.0",
     "informacoes": "Projeto mod_ftp criado no VS Code",
     "codEmpresa": 1,
     "codFilial": 1,
@@ -43,7 +43,7 @@
         }
       },
       "uglify": {
-        "enabled": false
+        "enabled": true
       }
     }
   },
@@ -433,7 +433,7 @@
     },
     "ftp_transfer_service": {
       "nome": "ftp_transfer_service",
-      "aberto": false,
+      "aberto": true,
       "ordemAbertura": 0,
       "pastaId": "{D361396D-BD28-4F49-9304-30A04DB0320B}"
     },

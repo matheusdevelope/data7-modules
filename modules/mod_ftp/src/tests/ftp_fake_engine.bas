@@ -275,7 +275,7 @@ Namespace ftp_fake_engine
          Try
             writer = me.OpenWrite(pRemotePath, pContext.Mode)
          Catch exOpen As Exception
-            errFtp = (exOpen.ClassName() = "FtpException")
+            errFtp = (TypeOf(exOpen) Is FtpException)
             errText = exOpen.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             reader.Free()
@@ -298,7 +298,7 @@ Namespace ftp_fake_engine
          Try
             writer = me._localFs.OpenWrite(pLocalPath)
          Catch exOpen As Exception
-            errFtp = (exOpen.ClassName() = "FtpException")
+            errFtp = (TypeOf(exOpen) Is FtpException)
             errText = exOpen.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             reader.Free()
@@ -321,7 +321,7 @@ Namespace ftp_fake_engine
          Try
             isDone = pumper.Run(pReader, pWriter, pContext)
          Catch exCopy As Exception
-            errFtp = (exCopy.ClassName() = "FtpException")
+            errFtp = (TypeOf(exCopy) Is FtpException)
             errText = exCopy.Message
             errKind = FtpErrorInfo.KindFromText(errText)
             pumper.Free()
