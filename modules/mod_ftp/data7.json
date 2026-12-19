@@ -1,0 +1,533 @@
+{
+  "nome": "mod_ftp",
+  "language": "Basic",
+  "version": "1.0.0.0",
+  "targetPlatform": "Default",
+  "opcoes": {
+    "autor": "Matheus",
+    "versao": "1.0.0.0",
+    "informacoes": "Projeto mod_ftp criado no VS Code",
+    "codEmpresa": 1,
+    "codFilial": 1,
+    "nomeUsuario": "Administrador",
+    "preScript": "",
+    "identificacaoBancoDados": "A98AF03D-6611-40C8-B91F-AF6BA3837F65"
+  },
+  "build": {
+    "optimization": {
+      "sourceMap": true,
+      "minify": {
+        "enabled": false,
+        "stripComments": true,
+        "collapseWhitespace": false
+      },
+      "prune": {
+        "enabled": true,
+        "report": false,
+        "strategy": "principal-closure",
+        "alwaysInclude": [],
+        "remove": {
+          "namespaces": true,
+          "classes": true,
+          "structures": true,
+          "enums": true,
+          "delegates": true,
+          "methods": true,
+          "declareMethods": true,
+          "fields": true,
+          "properties": true,
+          "consts": true,
+          "variables": true,
+          "unusedImports": true,
+          "localVariables": true
+        }
+      },
+      "uglify": {
+        "enabled": false
+      }
+    }
+  },
+  "stackTrace": {
+    "enabled": false
+  },
+  "virtualFolders": [
+    {
+      "nome": "Unidades (69)",
+      "id": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "pastaId": "",
+      "aberta": "Sim"
+    },
+    {
+      "nome": "data7_modules",
+      "id": "{8415B319-8138-4D5C-8903-290E914F131F}",
+      "pastaId": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "core_modules",
+      "id": "{3FF5C166-A26D-49C7-ACDF-DEBAE46CBA71}",
+      "pastaId": "{8415B319-8138-4D5C-8903-290E914F131F}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "config",
+      "id": "{66592D32-09E6-4FED-A4EB-7F47A1DA0EEC}",
+      "pastaId": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "contracts",
+      "id": "{64DC49D9-F0B1-4688-AD53-FBDEF42953D8}",
+      "pastaId": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "core",
+      "id": "{0D98DAE3-C9BD-4EF1-BD20-44491EAA67FC}",
+      "pastaId": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "domain",
+      "id": "{E057FEE8-8919-46C7-A2FF-ED11E58980F8}",
+      "pastaId": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "local",
+      "id": "{7A13996B-5EF1-4654-981E-55AA01B466E1}",
+      "pastaId": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "transfer",
+      "id": "{EE99E837-A5D5-4642-AAC8-D2DF04EDC68D}",
+      "pastaId": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "mod_io",
+      "id": "{A27AC7E7-F0F3-4EA0-B292-07430CA8DEA3}",
+      "pastaId": "{8415B319-8138-4D5C-8903-290E914F131F}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "lib",
+      "id": "{EAC4332E-9B83-4CC2-AF32-7BD492967B7A}",
+      "pastaId": "{A27AC7E7-F0F3-4EA0-B292-07430CA8DEA3}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "tests",
+      "id": "{A69707CD-D50A-4EB7-B06F-4A7E4033759A}",
+      "pastaId": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "client",
+      "id": "{BA450E36-9533-4530-ABF4-8A68C16E70E7}",
+      "pastaId": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "services",
+      "id": "{D361396D-BD28-4F49-9304-30A04DB0320B}",
+      "pastaId": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "session",
+      "id": "{0D48589B-7F4A-4365-84B1-8C4241B96112}",
+      "pastaId": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "engines",
+      "id": "{DED26D80-7CFD-42D1-BFCE-FD3AC8BEDE17}",
+      "pastaId": "{82052D7D-238C-45B8-8106-4B3C16A192F8}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "wininet",
+      "id": "{C7F3F203-6BA5-47D9-BF00-827E76E2B1D0}",
+      "pastaId": "{DED26D80-7CFD-42D1-BFCE-FD3AC8BEDE17}",
+      "aberta": "Nao"
+    },
+    {
+      "nome": "tests",
+      "id": "{C7C0FFCD-EFF9-4CBE-9BB3-FF55F1CAA6F2}",
+      "pastaId": "{C7F3F203-6BA5-47D9-BF00-827E76E2B1D0}",
+      "aberta": "Nao"
+    }
+  ],
+  "modulesMetadata": {
+    "ftp_client": {
+      "nome": "ftp_client",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{BA450E36-9533-4530-ABF4-8A68C16E70E7}"
+    },
+    "ftp_connection_config": {
+      "nome": "ftp_connection_config",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{66592D32-09E6-4FED-A4EB-7F47A1DA0EEC}"
+    },
+    "ftp_list_options": {
+      "nome": "ftp_list_options",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{66592D32-09E6-4FED-A4EB-7F47A1DA0EEC}"
+    },
+    "ftp_transfer_options": {
+      "nome": "ftp_transfer_options",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{66592D32-09E6-4FED-A4EB-7F47A1DA0EEC}"
+    },
+    "ftp_verify_options": {
+      "nome": "ftp_verify_options",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{66592D32-09E6-4FED-A4EB-7F47A1DA0EEC}"
+    },
+    "ftp_buffer": {
+      "nome": "ftp_buffer",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{64DC49D9-F0B1-4688-AD53-FBDEF42953D8}"
+    },
+    "ftp_byte_stream": {
+      "nome": "ftp_byte_stream",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{64DC49D9-F0B1-4688-AD53-FBDEF42953D8}"
+    },
+    "ftp_engine": {
+      "nome": "ftp_engine",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{64DC49D9-F0B1-4688-AD53-FBDEF42953D8}"
+    },
+    "ftp_engine_capabilities": {
+      "nome": "ftp_engine_capabilities",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{64DC49D9-F0B1-4688-AD53-FBDEF42953D8}"
+    },
+    "ftp_error_info": {
+      "nome": "ftp_error_info",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{64DC49D9-F0B1-4688-AD53-FBDEF42953D8}"
+    },
+    "ftp_exception": {
+      "nome": "ftp_exception",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{64DC49D9-F0B1-4688-AD53-FBDEF42953D8}"
+    },
+    "ftp_transfer_context": {
+      "nome": "ftp_transfer_context",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{64DC49D9-F0B1-4688-AD53-FBDEF42953D8}"
+    },
+    "ftp_clock": {
+      "nome": "ftp_clock",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{0D98DAE3-C9BD-4EF1-BD20-44491EAA67FC}"
+    },
+    "ftp_enums": {
+      "nome": "ftp_enums",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{0D98DAE3-C9BD-4EF1-BD20-44491EAA67FC}"
+    },
+    "ftp_errors": {
+      "nome": "ftp_errors",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{0D98DAE3-C9BD-4EF1-BD20-44491EAA67FC}"
+    },
+    "ftp_int64": {
+      "nome": "ftp_int64",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{0D98DAE3-C9BD-4EF1-BD20-44491EAA67FC}"
+    },
+    "ftp_path": {
+      "nome": "ftp_path",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{0D98DAE3-C9BD-4EF1-BD20-44491EAA67FC}"
+    },
+    "ftp_progress": {
+      "nome": "ftp_progress",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{0D98DAE3-C9BD-4EF1-BD20-44491EAA67FC}"
+    },
+    "ftp_transfer_control": {
+      "nome": "ftp_transfer_control",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{0D98DAE3-C9BD-4EF1-BD20-44491EAA67FC}"
+    },
+    "ftp_item": {
+      "nome": "ftp_item",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{E057FEE8-8919-46C7-A2FF-ED11E58980F8}"
+    },
+    "ftp_item_list": {
+      "nome": "ftp_item_list",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{E057FEE8-8919-46C7-A2FF-ED11E58980F8}"
+    },
+    "ftp_transfer_job": {
+      "nome": "ftp_transfer_job",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{E057FEE8-8919-46C7-A2FF-ED11E58980F8}"
+    },
+    "ftp_transfer_plan": {
+      "nome": "ftp_transfer_plan",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{E057FEE8-8919-46C7-A2FF-ED11E58980F8}"
+    },
+    "ftp_transfer_progress": {
+      "nome": "ftp_transfer_progress",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{E057FEE8-8919-46C7-A2FF-ED11E58980F8}"
+    },
+    "ftp_transfer_report": {
+      "nome": "ftp_transfer_report",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{E057FEE8-8919-46C7-A2FF-ED11E58980F8}"
+    },
+    "ftp_transfer_result": {
+      "nome": "ftp_transfer_result",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{E057FEE8-8919-46C7-A2FF-ED11E58980F8}"
+    },
+    "ftp_verify_result": {
+      "nome": "ftp_verify_result",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{E057FEE8-8919-46C7-A2FF-ED11E58980F8}"
+    },
+    "ftp_wininet_api": {
+      "nome": "ftp_wininet_api",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{C7F3F203-6BA5-47D9-BF00-827E76E2B1D0}"
+    },
+    "ftp_wininet_constants": {
+      "nome": "ftp_wininet_constants",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{C7F3F203-6BA5-47D9-BF00-827E76E2B1D0}"
+    },
+    "ftp_wininet_engine": {
+      "nome": "ftp_wininet_engine",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{C7F3F203-6BA5-47D9-BF00-827E76E2B1D0}"
+    },
+    "ftp_wininet_engine_options": {
+      "nome": "ftp_wininet_engine_options",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{C7F3F203-6BA5-47D9-BF00-827E76E2B1D0}"
+    },
+    "ftp_wininet_error_mapper": {
+      "nome": "ftp_wininet_error_mapper",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{C7F3F203-6BA5-47D9-BF00-827E76E2B1D0}"
+    },
+    "ftp_wininet_find_data_decoder": {
+      "nome": "ftp_wininet_find_data_decoder",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{C7F3F203-6BA5-47D9-BF00-827E76E2B1D0}"
+    },
+    "ftp_wininet_streams": {
+      "nome": "ftp_wininet_streams",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{C7F3F203-6BA5-47D9-BF00-827E76E2B1D0}"
+    },
+    "ftp_wininet_large_file_test": {
+      "nome": "ftp_wininet_large_file_test",
+      "aberto": true,
+      "ordemAbertura": 0,
+      "pastaId": "{C7C0FFCD-EFF9-4CBE-9BB3-FF55F1CAA6F2}"
+    },
+    "ftp_wininet_live_tests": {
+      "nome": "ftp_wininet_live_tests",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{C7C0FFCD-EFF9-4CBE-9BB3-FF55F1CAA6F2}"
+    },
+    "ftp_wininet_tests": {
+      "nome": "ftp_wininet_tests",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{C7C0FFCD-EFF9-4CBE-9BB3-FF55F1CAA6F2}"
+    },
+    "ftp_kernel32_api": {
+      "nome": "ftp_kernel32_api",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{7A13996B-5EF1-4654-981E-55AA01B466E1}"
+    },
+    "ftp_local_file_system": {
+      "nome": "ftp_local_file_system",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{7A13996B-5EF1-4654-981E-55AA01B466E1}"
+    },
+    "ftp_local_streams": {
+      "nome": "ftp_local_streams",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{7A13996B-5EF1-4654-981E-55AA01B466E1}"
+    },
+    "ftp_win32_local_file_system": {
+      "nome": "ftp_win32_local_file_system",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{7A13996B-5EF1-4654-981E-55AA01B466E1}"
+    },
+    "ftp_directory_service": {
+      "nome": "ftp_directory_service",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{D361396D-BD28-4F49-9304-30A04DB0320B}"
+    },
+    "ftp_file_service": {
+      "nome": "ftp_file_service",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{D361396D-BD28-4F49-9304-30A04DB0320B}"
+    },
+    "ftp_folder_transfer_service": {
+      "nome": "ftp_folder_transfer_service",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{D361396D-BD28-4F49-9304-30A04DB0320B}"
+    },
+    "ftp_listing_service": {
+      "nome": "ftp_listing_service",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{D361396D-BD28-4F49-9304-30A04DB0320B}"
+    },
+    "ftp_transfer_service": {
+      "nome": "ftp_transfer_service",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{D361396D-BD28-4F49-9304-30A04DB0320B}"
+    },
+    "ftp_verify_service": {
+      "nome": "ftp_verify_service",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{D361396D-BD28-4F49-9304-30A04DB0320B}"
+    },
+    "ftp_session": {
+      "nome": "ftp_session",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{0D48589B-7F4A-4365-84B1-8C4241B96112}"
+    },
+    "ftp_core_tests": {
+      "nome": "ftp_core_tests",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{A69707CD-D50A-4EB7-B06F-4A7E4033759A}"
+    },
+    "ftp_engine_contract": {
+      "nome": "ftp_engine_contract",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{A69707CD-D50A-4EB7-B06F-4A7E4033759A}"
+    },
+    "ftp_fake_engine": {
+      "nome": "ftp_fake_engine",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{A69707CD-D50A-4EB7-B06F-4A7E4033759A}"
+    },
+    "ftp_faulty_streams": {
+      "nome": "ftp_faulty_streams",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{A69707CD-D50A-4EB7-B06F-4A7E4033759A}"
+    },
+    "ftp_memory_local_file_system": {
+      "nome": "ftp_memory_local_file_system",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{A69707CD-D50A-4EB7-B06F-4A7E4033759A}"
+    },
+    "ftp_memory_store": {
+      "nome": "ftp_memory_store",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{A69707CD-D50A-4EB7-B06F-4A7E4033759A}"
+    },
+    "ftp_progress_hook": {
+      "nome": "ftp_progress_hook",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{A69707CD-D50A-4EB7-B06F-4A7E4033759A}"
+    },
+    "ftp_test_harness": {
+      "nome": "ftp_test_harness",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{A69707CD-D50A-4EB7-B06F-4A7E4033759A}"
+    },
+    "ftp_verify_tests": {
+      "nome": "ftp_verify_tests",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{A69707CD-D50A-4EB7-B06F-4A7E4033759A}"
+    },
+    "ftp_chunk_pump": {
+      "nome": "ftp_chunk_pump",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{EE99E837-A5D5-4642-AAC8-D2DF04EDC68D}"
+    },
+    "ftp_memory_streams": {
+      "nome": "ftp_memory_streams",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{EE99E837-A5D5-4642-AAC8-D2DF04EDC68D}"
+    },
+    "ftp_progress_tracker": {
+      "nome": "ftp_progress_tracker",
+      "aberto": false,
+      "ordemAbertura": 0,
+      "pastaId": "{EE99E837-A5D5-4642-AAC8-D2DF04EDC68D}"
+    }
+  },
+  "dependencies": {
+    "mod_io": "1.0.0.2"
+  },
+  "module": {
+    "enabled": true,
+    "name": "mod_ftp",
+    "publisher": "matheusdevelope"
+  }
+}
