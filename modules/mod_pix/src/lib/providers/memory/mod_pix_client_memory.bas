@@ -1,4 +1,3 @@
-Imports mod_tobject
 Imports mod_pix_contracts
 Imports mod_pix_capabilities
 Imports mod_pix_config

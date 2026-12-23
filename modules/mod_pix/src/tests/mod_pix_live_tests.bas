@@ -6,7 +6,6 @@ Imports mod_pix_cobranca
 Imports mod_pix_cobranca_completa
 Imports mod_pix_cobrancas
 Imports mod_pix_filtro
-Imports mod_pix_paginacao
 Imports mod_pix_recebimento
 Imports mod_pix_recebimentos
 Imports mod_pix_devolucao

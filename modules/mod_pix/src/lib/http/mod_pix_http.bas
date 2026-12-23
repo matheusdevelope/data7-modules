@@ -6,7 +6,6 @@ Imports http_request
 Imports http_response
 Imports http_url
 Imports mod_pix_config
-Imports mod_pix_psp
 Imports mod_tobject
 
 Namespace mod_pix_http
@@ -15,8 +14,8 @@ Namespace mod_pix_http
       Token As String
       Type As String
       Scopes As String
-      ReadOnly CreatedAt As TDateTime
-      ReadOnly ExpiresAt As TDateTime
+      CreatedAt As TDateTime
+      ExpiresAt As TDateTime
 
       Private _expiresIn As Integer
 
