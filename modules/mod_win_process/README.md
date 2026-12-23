@@ -64,8 +64,7 @@ One instance, one child at a time. `Start` / `Run` / `CaptureLines` take a **ful
 Overridable Function Start(pCommand As String = "") As Boolean
    ' full command line (quote the exe path)
    ' if RunAsAdmin and parent is not elevated: ShellExecuteEx "runas" (UAC)
-   ' else: if UseConsole and not Visible then pty (not WOW64);
-   '       if UseConsole then console (CREATE_NEW_CONSOLE);
+   ' else: if UseConsole then console (CREATE_NEW_CONSOLE);
    '       then pipes (CREATE_NO_WINDOW unless Visible)
 
 Function Run(pCommand As String = "") As Integer
@@ -77,13 +76,13 @@ Function CaptureLines(pCommand As String = "") As StringList
    ' out: new StringList — caller Free()s it
 
 Function PullStdOut() / PullStdOutLine() As String
-   ' stdout (console/pty: merged stdout+stderr of the console)
+   ' stdout (console: merged stdout+stderr of the console)
 
 Function PullStdErr() / PullStdErrLine() As String
    ' pipes + MergeStdErr=False only; else ""
 
 Function WriteStdin(pText As String) As Boolean
-   ' pipes/pty: WriteFile on the stdin pipe
+   ' pipes: WriteFile on the stdin pipe
    ' console: AttachConsole + CONIN$
 
 Function WriteLine(pText As String) As Boolean
@@ -100,7 +99,7 @@ Function WaitExit(pTimeoutMs As Long = -1) As Boolean
    ' out: True if the child has exited
 
 Function ProcessKind() As String
-   ' backend actually used: "console" | "pty" | "pipes" | "runas" | ""
+   ' backend actually used: "console" | "pipes" | "runas" | ""
    ' kept after exit / StopProcess until the next Start
    ' diagnostic; not required for the common Start/PullStdOut loop
 
@@ -143,13 +142,12 @@ Sub StopProcess(pKill As Boolean = True)
 | Backend | Live `\r` progress | stdin | stderr separate |
 | --- | --- | --- | --- |
 | `console` (32-bit Data7 default when `UseConsole=True`) | yes (screen buffer) | CONIN$ | no (mixed in `PullStdOut`) |
-| `pty` | yes | pty input pipe | no (terminal mix) |
 | `pipes` (`UseConsole=False`, or fallback) | only if the child flushes | stdin pipe | yes when `MergeStdErr=False` |
 | `runas` (`RunAsAdmin=True`, parent not elevated) | no | no | no |
 
 Keep `UseConsole=True` (default) for console tools that rewrite one line (`dbbackup`, `Rar.exe`). Set `UseConsole=False` and `MergeStdErr=False` when the caller must split stderr or speak a stdin/stdout line protocol.
 
-`Visible=True` skips ConPTY (no window) and does not `SW_HIDE` the console. GUI programs should also set `UseConsole=False` so CreateProcess does not allocate an extra console. A console-subsystem exe with pipes (`UseConsole=False`) may still not open a console because stdout is redirected — use `UseConsole=True` when the user must see the console.
+`Visible=True` does not `SW_HIDE` the console. GUI programs should also set `UseConsole=False` so CreateProcess does not allocate an extra console. A console-subsystem exe with pipes (`UseConsole=False`) may still not open a console because stdout is redirected — use `UseConsole=True` when the user must see the console.
 
 `RunAsAdmin=True`: if this process is already elevated, `CreateProcess` is used (pipes/console I/O work). If not, Windows shows UAC (`ShellExecuteEx` verb `runas`). Cancel → `Start` returns False, `LastError` 1223. Across a UAC boundary, `PullStdOut` / `WriteStdin` are empty/false (integrity isolation). `WaitExit` / `ExitCode` / `IsRunning` still work. `StopProcess(True)` may fail to kill an elevated child from a non-elevated parent. Typical installer: `RunAsAdmin=True`, `Visible=True`, `UseConsole=False`.
 
@@ -188,5 +186,5 @@ Does not click through UAC (`RunAsAdmin`) and does not open a visible window (`V
 - `StopProcess` does not wait for the child to exit; it may TerminateProcess and close handles. It does not zero `ProcessId` or `ProcessKind`.
 - `PullStdOut` does not block; call it from the consumer loop (or a timer). This module does not call `ProcessMessages` / `Sleep`.
 - Tools that buffer stdout until exit still will not stream; `PullStdOut` only sees what the child actually writes. Prefer the CLI that writes progress to stdout/stderr (e.g. `Rar.exe`, not `WinRAR.exe`). `UseConsole=True` is required for `\r` progress from 32-bit Data7.
-- ConPTY is skipped on WOW64 (32-bit Data7 parent + 64-bit child → `STATUS_DLL_INIT_FAILED`). Hidden live progress then uses the console-scrape backend.
+- No ConPTY backend: Data7 resolves every `Declare` when the script loads, and `CreatePseudoConsole` / `ClosePseudoConsole` do not exist before Windows 10 1809 / Server 2019 (load fails on Server 2016 with "ponto de entrada"). It was also unusable from 32-bit Data7 on 64-bit Windows (`STATUS_DLL_INIT_FAILED`). Hidden live progress uses the console-scrape backend. Do not add `Declare`s for APIs newer than the oldest supported Windows.
 - Quote paths with spaces: `exePath.Quoted() & " " & args`.

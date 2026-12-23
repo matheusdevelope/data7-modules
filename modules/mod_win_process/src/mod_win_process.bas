@@ -21,14 +21,8 @@ Namespace mod_win_process
    Private Const STARTF_USESHOWWINDOW = 1
    Private Const STARTF_USESTDHANDLES = 256
    Private Const STARTUPINFO_BYTES = 68
-   Private Const STARTUPINFOEX_BYTES = 72
    Private Const HANDLE_FLAG_INHERIT = 1
    Private Const PIPE_READ_MAX = 4096
-   Private Const EXTENDED_STARTUPINFO_PRESENT = 524288
-   Private Const PROC_THREAD_ATTRIBUTE_PSEUDOCONSOLE = 131094
-   Private Const HEAP_ZERO_MEMORY = 8
-   Private Const PTY_COLS = 120
-   Private Const PTY_ROWS = 40
    Private Const CREATE_NEW_CONSOLE = 16
    Private Const SW_HIDE = 0
    Private Const SW_SHOWNORMAL = 1
@@ -110,27 +104,6 @@ Namespace mod_win_process
       hProcess As Long
    End Structure
 
-   Private Structure TProcStartupEx
-      cb As Long
-      reserved1 As Long
-      desktop As Long
-      titleText As Long
-      x As Long
-      y As Long
-      xSize As Long
-      ySize As Long
-      xCount As Long
-      yCount As Long
-      fill As Long
-      flags As Long
-      showAndRes As Long
-      reserved3 As Long
-      stdIn As Long
-      stdOut As Long
-      stdErr As Long
-      attrList As Long
-   End Structure
-
    Private Declare Function CloseHandle Lib "kernel32.dll" (ByVal pHandle As Long) As Long
    Private Declare Function TerminateProcess Lib "kernel32.dll" (ByVal pProcess As Long, ByVal pExitCode As Long) As Long
    Private Declare Function GetExitCodeProcess Lib "kernel32.dll" (ByVal pProcess As Long, ByRef pExitCode As Long) As Long
@@ -141,18 +114,7 @@ Namespace mod_win_process
    Private Declare Function WriteFile Lib "kernel32.dll" (ByVal pFile As Long, ByVal pBuffer As AnsiString, ByVal pBytes As Long, ByRef pWritten As Long, ByVal pOverlapped As Long) As Long
    Private Declare Function CreateProcessW Lib "kernel32.dll" (ByVal pAppName As Long, ByVal pCmdLine As String, ByVal pProcAttr As Long, ByVal pThreadAttr As Long, ByVal pInherit As Long, ByVal pFlags As Long, ByVal pEnv As Long, ByVal pCurDir As Long, ByRef pStartup As TProcStartup, ByRef pInfo As TProcInfo) As Long
    Private Declare Function CreateProcessWAt Lib "kernel32.dll" Alias "CreateProcessW" (ByVal pAppName As Long, ByVal pCmdLine As String, ByVal pProcAttr As Long, ByVal pThreadAttr As Long, ByVal pInherit As Long, ByVal pFlags As Long, ByVal pEnv As Long, ByVal pCurDir As String, ByRef pStartup As TProcStartup, ByRef pInfo As TProcInfo) As Long
-   Private Declare Function CreateProcessWEx Lib "kernel32.dll" Alias "CreateProcessW" (ByVal pAppName As Long, ByVal pCmdLine As String, ByVal pProcAttr As Long, ByVal pThreadAttr As Long, ByVal pInherit As Long, ByVal pFlags As Long, ByVal pEnv As Long, ByVal pCurDir As Long, ByRef pStartup As TProcStartupEx, ByRef pInfo As TProcInfo) As Long
-   Private Declare Function CreateProcessWExAt Lib "kernel32.dll" Alias "CreateProcessW" (ByVal pAppName As Long, ByVal pCmdLine As String, ByVal pProcAttr As Long, ByVal pThreadAttr As Long, ByVal pInherit As Long, ByVal pFlags As Long, ByVal pEnv As Long, ByVal pCurDir As String, ByRef pStartup As TProcStartupEx, ByRef pInfo As TProcInfo) As Long
-   Private Declare Function CreatePseudoConsole Lib "kernel32.dll" (ByVal pSize As Long, ByVal pInput As Long, ByVal pOutput As Long, ByVal pFlags As Long, ByRef pHpcon As Long) As Long
-   Private Declare Function ClosePseudoConsole Lib "kernel32.dll" (ByVal pHpcon As Long) As Long
-   Private Declare Function InitializeProcThreadAttributeList Lib "kernel32.dll" (ByVal pList As Long, ByVal pCount As Long, ByVal pFlags As Long, ByRef pSize As Long) As Long
-   Private Declare Function UpdateProcThreadAttribute Lib "kernel32.dll" (ByVal pList As Long, ByVal pFlags As Long, ByVal pAttr As Long, ByRef pValue As Long, ByVal pSize As Long, ByVal pPrev As Long, ByVal pReturnSize As Long) As Long
-   Private Declare Function DeleteProcThreadAttributeList Lib "kernel32.dll" (ByVal pList As Long) As Long
-   Private Declare Function GetProcessHeap Lib "kernel32.dll" () As Long
-   Private Declare Function HeapAlloc Lib "kernel32.dll" (ByVal pHeap As Long, ByVal pFlags As Long, ByVal pBytes As Long) As Long
-   Private Declare Function HeapFree Lib "kernel32.dll" (ByVal pHeap As Long, ByVal pFlags As Long, ByVal pMem As Long) As Long
    Private Declare Function GetCurrentProcess Lib "kernel32.dll" () As Long
-   Private Declare Function IsWow64Process Lib "kernel32.dll" (ByVal pProcess As Long, ByRef pWow64 As Long) As Long
    Private Declare Function AttachConsole Lib "kernel32.dll" (ByVal pPid As Long) As Long
    Private Declare Function FreeConsole Lib "kernel32.dll" () As Long
    Private Declare Function GetConsoleScreenBufferInfo Lib "kernel32.dll" (ByVal pConsole As Long, ByRef pInfo As TConsoleInfo) As Long
@@ -179,7 +141,6 @@ Namespace mod_win_process
       Private _hStdInWrite As Long
       Private _hStdOutRead As Long
       Private _hStdErrRead As Long
-      Private _hPC As Long
       Private _pid As Long
       Private _outBuf As String
       Private _errBuf As String
@@ -201,7 +162,6 @@ Namespace mod_win_process
          me._hStdInWrite = 0
          me._hStdOutRead = 0
          me._hStdErrRead = 0
-         me._hPC = 0
          me._pid = 0
          me._outBuf = ""
          me._errBuf = ""
@@ -313,15 +273,6 @@ Namespace mod_win_process
             End If
          End If
          If me._useConsole Then
-            If Not me._visible Then
-               If Not me.ParentIsWow64() Then
-                  If me.SpawnPty(pCommand) Then
-                     me._kind = "pty"
-                     Start = True
-                     Exit Function
-                  End If
-               End If
-            End If
             If me.SpawnConsole(pCommand) Then
                me._kind = "console"
                Start = True
@@ -520,10 +471,6 @@ Namespace mod_win_process
                me.StillRunning()
             End If
          End If
-         If me._hPC <> 0 Then
-            ClosePseudoConsole(me._hPC)
-            me._hPC = 0
-         End If
          me._lastConsoleLine = ""
          me.ReleaseHandle(me._hStdInWrite)
          me.ReleaseHandle(me._hStdOutRead)
@@ -588,142 +535,6 @@ Namespace mod_win_process
             me._lastError = GetLastError()
          End If
          LaunchProcess = created
-      End Function
-
-      Private Function LaunchProcessEx(pCommand As String, pInherit As Long, pFlags As Long, ByRef pStartup As TProcStartupEx, ByRef pInfo As TProcInfo) As Long
-         Dim cmdCopy As String
-         Dim created As Long
-         cmdCopy = pCommand
-         If me._workingDir = "" Then
-            created = CreateProcessWEx(0, cmdCopy, 0, 0, pInherit, pFlags, 0, 0, pStartup, pInfo)
-         Else
-            created = CreateProcessWExAt(0, cmdCopy, 0, 0, pInherit, pFlags, 0, me._workingDir, pStartup, pInfo)
-         End If
-         If created = 0 Then
-            me._lastError = GetLastError()
-         End If
-         LaunchProcessEx = created
-      End Function
-
-      Private Function SpawnPty(pCommand As String) As Boolean
-         Dim hInRead As Long
-         Dim hInWrite As Long
-         Dim hOutRead As Long
-         Dim hOutWrite As Long
-         Dim hPC As Long
-         Dim sa As TPipeSecurity
-         Dim attrSize As Long
-         Dim attrList As Long
-         Dim heap As Long
-         Dim packedSize As Long
-         Dim rowBits As Long
-         Dim startup As TProcStartupEx
-         Dim procInfo As TProcInfo
-         Dim hr As Long
-         Dim ok As Long
-         SpawnPty = False
-         sa.nLength = 12
-         sa.descriptor = 0
-         sa.inheritHandle = 0
-         hInRead = 0
-         hInWrite = 0
-         hOutRead = 0
-         hOutWrite = 0
-         hPC = 0
-         If CreatePipe(hOutRead, hOutWrite, sa, 0) = 0 Then
-            Exit Function
-         End If
-         If CreatePipe(hInRead, hInWrite, sa, 0) = 0 Then
-            CloseHandle(hOutRead)
-            CloseHandle(hOutWrite)
-            Exit Function
-         End If
-         rowBits = PTY_ROWS
-         rowBits = rowBits * 65536
-         packedSize = PTY_COLS + rowBits
-         hr = CreatePseudoConsole(packedSize, hInRead, hOutWrite, 0, hPC)
-         If (hr <> 0) Or (hPC = 0) Then
-            CloseHandle(hInRead)
-            CloseHandle(hInWrite)
-            CloseHandle(hOutRead)
-            CloseHandle(hOutWrite)
-            Exit Function
-         End If
-         CloseHandle(hInRead)
-         hInRead = 0
-         CloseHandle(hOutWrite)
-         hOutWrite = 0
-         attrSize = 0
-         InitializeProcThreadAttributeList(0, 1, 0, attrSize)
-         If attrSize = 0 Then
-            ClosePseudoConsole(hPC)
-            CloseHandle(hInWrite)
-            CloseHandle(hOutRead)
-            Exit Function
-         End If
-         heap = GetProcessHeap()
-         attrList = HeapAlloc(heap, HEAP_ZERO_MEMORY, attrSize)
-         If attrList = 0 Then
-            ClosePseudoConsole(hPC)
-            CloseHandle(hInWrite)
-            CloseHandle(hOutRead)
-            Exit Function
-         End If
-         If InitializeProcThreadAttributeList(attrList, 1, 0, attrSize) = 0 Then
-            HeapFree(heap, 0, attrList)
-            ClosePseudoConsole(hPC)
-            CloseHandle(hInWrite)
-            CloseHandle(hOutRead)
-            Exit Function
-         End If
-         If UpdateProcThreadAttribute(attrList, 0, PROC_THREAD_ATTRIBUTE_PSEUDOCONSOLE, hPC, 4, 0, 0) = 0 Then
-            DeleteProcThreadAttributeList(attrList)
-            HeapFree(heap, 0, attrList)
-            ClosePseudoConsole(hPC)
-            CloseHandle(hInWrite)
-            CloseHandle(hOutRead)
-            Exit Function
-         End If
-         startup.cb = STARTUPINFOEX_BYTES
-         startup.reserved1 = 0
-         startup.desktop = 0
-         startup.titleText = 0
-         startup.x = 0
-         startup.y = 0
-         startup.xSize = 0
-         startup.ySize = 0
-         startup.xCount = 0
-         startup.yCount = 0
-         startup.fill = 0
-         startup.flags = 0
-         startup.showAndRes = 0
-         startup.reserved3 = 0
-         startup.stdIn = 0
-         startup.stdOut = 0
-         startup.stdErr = 0
-         startup.attrList = attrList
-         procInfo.hProc = 0
-         procInfo.hThread = 0
-         procInfo.processId = 0
-         procInfo.threadId = 0
-         ok = me.LaunchProcessEx(pCommand, 0, EXTENDED_STARTUPINFO_PRESENT, startup, procInfo)
-         DeleteProcThreadAttributeList(attrList)
-         HeapFree(heap, 0, attrList)
-         If ok = 0 Then
-            ClosePseudoConsole(hPC)
-            CloseHandle(hInWrite)
-            CloseHandle(hOutRead)
-            Exit Function
-         End If
-         If procInfo.hThread <> 0 Then
-            CloseHandle(procInfo.hThread)
-         End If
-         me._hPC = hPC
-         me._hStdInWrite = hInWrite
-         me._hStdOutRead = hOutRead
-         me._hProcess = procInfo.hProc
-         me._pid = procInfo.processId
-         SpawnPty = (me._hProcess <> 0)
       End Function
 
       Private Function SpawnConsole(pCommand As String) As Boolean
@@ -937,16 +748,6 @@ Namespace mod_win_process
             ParentIsElevated = (info.TokenIsElevated <> 0)
          End If
          CloseHandle(hToken)
-      End Function
-
-      Private Function ParentIsWow64() As Boolean
-         Dim wow As Long
-         wow = 0
-         If IsWow64Process(GetCurrentProcess(), wow) = 0 Then
-            ParentIsWow64 = False
-            Exit Function
-         End If
-         ParentIsWow64 = (wow <> 0)
       End Function
 
       Private Function StillRunning() As Boolean
