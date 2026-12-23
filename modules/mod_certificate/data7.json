@@ -1,17 +1,17 @@
 {
   "nome": "mod_certificate",
   "language": "Basic",
-  "version": "1.0.0.5",
+  "version": "1.0.0.6",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Matheus",
-    "versao": "1.0.0.5",
+    "versao": "1.0.0.6",
     "informacoes": "Projeto mod_certificate criado no VS Code",
     "codEmpresa": 1,
     "codFilial": 1,
     "nomeUsuario": "Matheus",
     "preScript": "",
-    "identificacaoBancoDados": "C8B7BB68-6D98-44C1-9D37-3456E62FA3C0"
+    "identificacaoBancoDados": "2B683017-5657-4765-BFDB-40A33FBAC598"
   },
   "build": {
     "optimization": {
@@ -157,7 +157,7 @@
     }
   },
   "dependencies": {
-    "mod_portable_exe": "2.0.0.1"
+    "mod_portable_exe": "2.0.0.2"
   },
   "module": {
     "enabled": true,
