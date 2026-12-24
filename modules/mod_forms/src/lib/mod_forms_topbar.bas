@@ -2,6 +2,7 @@ Imports Forms
 Imports mod_tlist
 Imports mod_tenum
 Imports mod_forms_icons
+Imports mod_forms_image
 Imports mod_forms_screen
 Imports mod_forms_shortcut
 
@@ -21,6 +22,7 @@ Namespace mod_forms_topbar
       Private _kind As TFormsActionKind
       Private _caption As String
       Private _image As String
+      Private _glyph As String
       Private _hint As String
       Private _order As Integer
       Private _hotkey As TFormsHotkey
@@ -77,7 +79,7 @@ Namespace mod_forms_topbar
             Image = me._image
          End Get
          Set(pValue As String)
-            me._image = pValue
+            me._setImage(pValue)
             me._refresh()
          End Set
       End Property
@@ -181,6 +183,11 @@ Namespace mod_forms_topbar
          me._setOrder(pLeft)
       End Sub
 
+      Private Sub _setImage(pValue As String)
+         me._image = pValue
+         me._glyph = TFormsImage.Normalize(pValue)
+      End Sub
+
       Private Sub _setOrder(pValue As Integer)
          If me._control <> NULL Then
             me._control.Left = pValue
@@ -234,7 +241,7 @@ Namespace mod_forms_topbar
          _button.Flat = True
          _button.ShowHint = True
          _button.Text = me._caption
-         _button.Image = me._image
+         _button.Image = me._glyph
          _button.Left = me._order
          _button.OnClick = me._dispatch
          me._control = _button
@@ -263,7 +270,7 @@ Namespace mod_forms_topbar
          If TypeOf me._control Is FlatButton Then
             With FlatButton(me._control)
                .Text = me._caption
-               .Image = me._image
+               .Image = me._glyph
                .Hint = me._hintText()
             End With
          End If

@@ -1,28 +1,28 @@
 {
   "nome": "mod_forms",
   "language": "Basic",
-  "version": "1.0.0.0",
+  "version": "1.0.0.1",
   "targetPlatform": "Default",
   "opcoes": {
     "autor": "Administrador",
-    "versao": "1.0.0.0",
+    "versao": "1.0.0.1",
     "informacoes": "Projeto mod_forms criado no VS Code",
     "codEmpresa": 1,
     "codFilial": 1,
     "nomeUsuario": "Administrador",
     "preScript": "",
-    "identificacaoBancoDados": "C8B7BB68-6D98-44C1-9D37-3456E62FA3C0"
+    "identificacaoBancoDados": "2B683017-5657-4765-BFDB-40A33FBAC598"
   },
   "build": {
     "optimization": {
       "sourceMap": false,
       "minify": {
-        "enabled": false,
+        "enabled": true,
         "stripComments": true,
-        "collapseWhitespace": false
+        "collapseWhitespace": true
       },
       "prune": {
-        "enabled": false,
+        "enabled": true,
         "report": false,
         "strategy": "principal-closure",
         "alwaysInclude": [],
@@ -48,11 +48,11 @@
     }
   },
   "stackTrace": {
-    "enabled": true
+    "enabled": false
   },
   "virtualFolders": [
     {
-      "nome": "Unidades (13)",
+      "nome": "Unidades (14)",
       "id": "{43FA02B4-7FD7-4FBF-851C-52B6E2B44F64}",
       "pastaId": "",
       "aberta": "Sim"
@@ -101,6 +101,12 @@
       "ordemAbertura": 0,
       "pastaId": "{2C5FD16B-C866-47D2-8A06-07A2C417B851}"
     },
+    "mod_forms_image": {
+      "nome": "mod_forms_image",
+      "aberto": true,
+      "ordemAbertura": 0,
+      "pastaId": "{2C5FD16B-C866-47D2-8A06-07A2C417B851}"
+    },
     "mod_forms_metrics": {
       "nome": "mod_forms_metrics",
       "aberto": false,
@@ -121,7 +127,7 @@
     },
     "mod_forms_topbar": {
       "nome": "mod_forms_topbar",
-      "aberto": false,
+      "aberto": true,
       "ordemAbertura": 0,
       "pastaId": "{2C5FD16B-C866-47D2-8A06-07A2C417B851}"
     }

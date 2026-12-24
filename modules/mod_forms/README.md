@@ -57,6 +57,7 @@ Demo entrypoint: `src/Principal.bas` (`TDemoForm`). There is no `TXxxxTests.RunA
 | `src/lib/mod_forms_screen.bas` | `mod_forms_screen` | `TFormsDisplay`, `TFormsMonitor` |
 | `src/lib/mod_forms_shortcut.bas` | `mod_forms_shortcut` | `TFormsHotkey`, `TFormsHotkeys` |
 | `src/lib/mod_forms_icons.bas` | `mod_forms_icons` | `TFormsGlyph` |
+| `src/lib/mod_forms_image.bas` | `mod_forms_image` | `TFormsImage` |
 
 ## Form shell
 
@@ -237,7 +238,7 @@ Sub Mount(pParent As TWinControl)           ' Button → FlatButton; Divider →
 |---|---|---|
 | `Id` | `String` | read-only. Lookup is case-insensitive. |
 | `Kind` | `TFormsActionKind` | read-only. |
-| `Caption` / `Image` / `Hint` | `String` | refresh the button after `Mount`. |
+| `Caption` / `Image` / `Hint` | `String` | refresh the button after `Mount`. `Image` is base64 of a BMP; it is normalized with `TFormsImage.Normalize` before reaching the button (see Images). |
 | `Order` | `Integer` | sort key. `-1` on `TopBar.Add` becomes current list length. |
 | `Shortcut` | `String` | `Hotkey.Text`, e.g. `"Ctrl+O"`, `"ESC"`, `"Ctrl+H"`. |
 | `Hotkey` | `TFormsHotkey` | owned. `Action` is always `_dispatch`. |
@@ -496,6 +497,29 @@ Shared Function CALC() As String
 Shared Function OK() As String
 Shared Function CANCEL() As String
 ```
+
+## Images
+
+### `TFormsImage`
+
+`FlatButton.Image` mis-reads 32-bit BMPs with a V4/V5 header (`BI_BITFIELDS`, what most icon exporters produce): the pixel data is shifted by 12 bytes and alpha is ignored, so the icon looks cut and jagged. `TFormsImage` converts such a BMP to the layout the button reads correctly. `TFormsAction.Image` calls it for you, so pass the base64 of the BMP as-is.
+
+```bas
+Shared Function Normalize(pBase64 As String, pBackground As Integer = -1) As String
+Function Flatten(pBase64 As String, pBackground As Integer) As String   ' single use per instance
+```
+
+| Input | Result |
+|---|---|
+| BMP 32 bpp, `BI_RGB` or `BI_BITFIELDS` (standard BGRA masks), any header size >= 40, bottom-up or top-down | 24 bpp BMP, 40-byte header, bottom-up, alpha blended over `pBackground` (straight alpha). If no pixel has alpha > 0 the image is treated as opaque. |
+| BMP 24 bpp with a header larger than 40 bytes | re-emitted with a 40-byte header |
+| BMP 24 bpp, 40-byte header, `BI_RGB` (already canonical, e.g. `TFormsGlyph`) | returned unchanged (only the 48-char header prefix is decoded) |
+| Anything else (PNG, palette BMP, non-BGRA masks, truncated data, `""`) | returned unchanged |
+
+- `pBackground` is a `COLORREF` (`RGB(r, g, b)`). `-1` means the top bar surface `RGB(243, 243, 243)`.
+- Input must be raw base64 (no `data:` prefix). The decoder accepts the standard and URL-safe alphabets and ignores padding/whitespace.
+- PNG is **not** decoded. Export the icon as BMP (32-bit is fine).
+- Pure integer math and base64 in Basic: no VCL graphics API is used.
 
 ## Extending (Consumer Project)
 
